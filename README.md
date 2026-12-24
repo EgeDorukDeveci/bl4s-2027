@@ -4,7 +4,7 @@ CERN Beamline for Schools 2027 için üç ana deneyin ve sekiz yedek deneyin sit
 
 - `00-termoakustik/` ile `10-radyo-cherenkov/`: her fikrin sayfası, sunumu (HTML ve PowerPoint) ve 3B simülasyonu
 - Ana deneyler `00`, `01` ve `05`; diğer sekizi `yedekler/` sayfasında listelenir
-- `laboratuvar/`: bütün deneylerin aynı salonda durduğu gezilebilir 3B laboratuvar
+- `laboratuvar/`: bütün deneylerin aynı salonda durduğu gezilebilir 3B laboratuvar; `laboratuvar/index.html#sunum` üç ana deneyin sunumunu doğrudan açar
 - `belgeler/`: PDF belgeler
 - `assets/`: stil, yazı tipleri ve görseller
 

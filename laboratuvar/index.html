@@ -255,7 +255,7 @@ h1{font-size:25px;line-height:1.15}
 #load p{margin:0 0 10px;font:600 18px 'Space Grotesk',Arial,sans-serif}
 #load i{display:block;width:min(260px,60vw);height:4px;background:var(--line);border-radius:3px;overflow:hidden}
 #load b{display:block;height:100%;width:4%;background:var(--cyan);transition:width .2s}
-#nav{grid-area:nav;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;background:var(--bg2);border-top:1px solid var(--line)}
+#nav{grid-area:nav;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 12px;background:var(--bg2);border-top:1px solid var(--line)}
 #nav em{font-style:normal}
 #prev,#next{min-height:48px;padding:0 18px}
 #next{font-size:16px}
@@ -269,7 +269,7 @@ h1{font-size:25px;line-height:1.15}
 #ls button:hover{background:rgba(79,216,232,.08)}#ls button.on{border-color:var(--cyan)}
 #ls small{color:var(--muted);font-size:13px;white-space:nowrap}
 #list p{margin:0;color:var(--soft);font-size:14px}
-#plan{width:100%}
+#plan,#sunum2{width:100%}#sunum2{display:none;margin-bottom:8px}#sunum{min-height:48px;padding:0 18px;border-color:var(--amber);color:var(--amber)}
 #dock{grid-area:dock;display:flex;flex-direction:column;background:var(--bg);border-left:1px solid var(--line);padding:0;border-radius:0;border-width:0 0 0 1px;gap:0;container:dock / inline-size}
 #dock aside{border-radius:14px}
 #tabs{display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--bg2)}
@@ -307,6 +307,42 @@ h1{font-size:25px;line-height:1.15}
 .lbl{font-size:11.5px;padding:3px 5px}
 }
 @media(prefers-reduced-motion:reduce){#load{transition:none}}
+
+@media(max-width:860px),(max-aspect-ratio:1/1){#sunum{display:none}#sunum2{display:block}}
+/* sunum: metin boyu ekranla ölçeklenir, sınıfın arkasından okunur */
+#app.sunum{--u:max(9.5px,min(.78vw,1.42vh));grid-template:"stage ppan" minmax(0,1fr) "pbar pbar" auto / minmax(0,1fr) 41vw}
+.sunum .bar,.sunum .hud,.sunum .cap,.sunum .scale{display:none!important}
+.sunum .lbl{font-size:calc(var(--u)*1.75);padding:.3em .6em}.lbl.yok{display:none!important}
+#ppan{grid-area:ppan;display:flex;flex-direction:column;gap:calc(var(--u)*1.1);min-height:0;padding:calc(var(--u)*2.2) calc(var(--u)*2.4) calc(var(--u)*1.6);background:var(--bg);border-left:1px solid var(--line)}
+#pic{overflow-y:auto;min-height:0;flex:0 1 auto}
+#pw{margin:0 0 .5em;color:var(--amber);font-size:calc(var(--u)*1.7)}
+#pb{margin:0 0 .55em;font-size:calc(var(--u)*3);line-height:1.12}
+#pm{list-style:none;margin:0;padding:0;font-size:calc(var(--u)*2);line-height:1.36}
+#pm li{margin:0 0 .62em}#pm li:last-child{margin-bottom:0}
+#pm b{display:block;color:var(--cyan);font-weight:600;font-size:.86em;line-height:1.3}
+#pm i{font-style:normal;font-size:.72em;color:var(--amber);border:1px solid currentColor;border-radius:4px;padding:.05em .4em;white-space:nowrap;vertical-align:.12em}
+#pm.sira li{display:flex;gap:.7em;align-items:baseline;opacity:.5;transition:opacity .25s}#pm.sira li.on{opacity:1}
+#pm.sira b{flex:none;width:1.7em;height:1.7em;line-height:1.62em;text-align:center;border:1px solid var(--line);border-radius:50%;font-size:.9em}#pm.sira li.on b{background:var(--cyan);color:#06121a;border-color:var(--cyan)}
+#pg{flex:1 1 calc(var(--u)*24);min-height:calc(var(--u)*20);max-height:calc(var(--u)*36);overflow:hidden;position:relative;border-radius:8px;background:#0E1524}
+#plej{display:flex;flex-wrap:wrap;gap:.3em 1.3em;margin-top:1em;font-size:calc(var(--u)*1.8);color:var(--soft)}#plej i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.45em}
+#plive{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.8) calc(var(--u)*2.6);margin-top:auto;padding-top:calc(var(--u)*1.1);border-top:1px solid var(--line);min-height:calc(var(--u)*5.6)}
+#plive span{display:block;color:var(--muted);font-size:calc(var(--u)*1.5)}#plive b{display:block;font:600 calc(var(--u)*2.4)/1.25 'JetBrains Mono',monospace;color:var(--ink);white-space:nowrap}
+#pnot{margin:0;color:var(--muted);font-size:calc(var(--u)*1.45);line-height:1.35}
+#pbar{grid-area:pbar;display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg2);border-top:1px solid var(--line)}
+#pbar>button{min-height:46px;padding:0 16px;flex:none}#pbar>button:disabled{opacity:.4}#pileri{min-width:150px}
+#pyol{flex:1;display:flex;justify-content:center;gap:26px;min-width:0}
+#pyol div{display:flex;align-items:center;gap:2px;color:var(--soft);font-size:14.5px;white-space:nowrap}#pyol span{margin-right:8px}
+#pyol button{min-height:0;width:26px;height:32px;padding:0;border:0;background:transparent;display:grid;place-items:center}
+#pyol button::after{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--muted);box-sizing:border-box}#pyol button.gecti::after{background:var(--muted)}#pyol button.on::after{background:var(--cyan);border-color:var(--cyan)}
+@media(max-width:1440px){#pyol{gap:16px}#pyol div{font-size:13.5px}#pbar>button{padding:0 11px}#pileri{min-width:138px}}
+@media(max-width:1240px){#pyol span{display:none}#pyol{gap:14px}}
+@media(max-width:860px),(max-aspect-ratio:1/1){
+#app.sunum{--u:9px;grid-template:"stage" 40vh "ppan" minmax(0,1fr) "pbar" auto / minmax(0,1fr);grid-template-rows:40dvh minmax(0,1fr) auto}
+#ppan{border-left:0;border-top:1px solid var(--line);overflow-y:auto;padding:16px;gap:14px}#pic{overflow:visible;flex:none}#pg{flex:none;height:230px;max-height:none}#plive{margin-top:0}
+#pbar{gap:6px;padding:8px;flex-wrap:wrap}#pyol{order:-1;flex:1 0 100%;gap:12px}#pyol button{width:22px;height:20px}#ptam{display:none}#pileri{flex:1!important;min-width:0}#pbar>button{padding:0 12px}
+.sunum .lbl{font-size:12px}
+}
+.sunum #site{display:none!important}
 
 </style>
 <style>#site{position:absolute;right:12px;top:12px;z-index:6;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:rgba(10,14,23,.88);color:var(--ink);text-decoration:none;font-size:15px}#site:hover{border-color:var(--cyan)}#site:focus-visible{outline:2px solid var(--amber);outline-offset:2px}.hud{right:124px!important;max-width:none!important}#planHint{max-width:calc(100% - 148px)}#stage:has(#nogl:not([hidden])) .glfail{display:none!important}</style>
@@ -618,8 +654,9 @@ if (typeof module !== 'undefined') module.exports = RC;
 <nav id="nav" aria-label="İstasyonlar">
 <button id="prev" aria-label="Önceki istasyon"><span aria-hidden="true">‹</span> <em>Önceki</em></button>
 <button id="here" aria-expanded="false" aria-controls="list"><b id="hereN"></b><small id="hereS"></small></button>
+<button id="sunum">Sunumu başlat</button>
 <button id="next" class="pri"><em id="nextT">Sonraki istasyon</em> <span aria-hidden="true">›</span></button>
-<div id="list" hidden><button id="plan">Salona yukarıdan bak</button><ol id="ls"></ol><p>Bu ortak salon bir sunum tercihidir. Deneyler gerçekte farklı tesislerde, ayrı ışın sürelerinde yapılır; her istasyonun tesisi yanında yazılıdır.</p></div>
+<div id="list" hidden><button id="sunum2">Sunumu başlat: üç ana deney</button><button id="plan">Salona yukarıdan bak</button><ol id="ls"></ol><p>Bu ortak salon bir sunum tercihidir. Deneyler gerçekte farklı tesislerde, ayrı ışın sürelerinde yapılır; her istasyonun tesisi yanında yazılıdır.</p></div>
 </nav>
 <aside id="dock" aria-label="Deney paneli">
 <div id="tabs"><button data-t="ayar" class="on">Ayarlar</button><button data-t="grafik">Grafikler</button><button data-t="model">Varsayımlar</button><button id="wide" aria-pressed="false">Genişlet</button></div>
@@ -1561,6 +1598,8 @@ if (typeof module !== 'undefined') module.exports = RC;
 </div></section>
 </div>
 </aside>
+<section id="ppan" aria-label="Bilgi kutusu" aria-live="polite" hidden><div id="pic"><p id="pw"></p><h1 id="pb"></h1><ul id="pm"></ul><div id="plej"></div></div><div id="pg"></div><div id="plive" aria-live="off"></div><p id="pnot"></p></section>
+<div id="pbar" role="toolbar" aria-label="Sunum" hidden><button id="pgeri" aria-label="Geri">‹ Geri</button><div id="pyol"></div><button id="ptekrar" title="R tuşu">Tekrarla</button><button id="ptam" title="F tuşu">Tam ekran</button><button id="pcik" title="Esc tuşu">Kapat</button><button id="pileri" class="pri">İleri ›</button></div>
 </div>
 <script>
 /**
@@ -3042,7 +3081,7 @@ function sandbox(s) {
   const on = () => s === cur && !move && !planOn;
   const doc = { getElementById: id => E(p + id), createElement: t => document.createElement(t), body: document.body, documentElement: document.documentElement,
     querySelectorAll: q => [...ov.querySelectorAll(fix(q)), ...dk.querySelectorAll(fix(q))], querySelector: q => ov.querySelector(fix(q)) || dk.querySelector(fix(q)), get hidden() { return document.hidden; } };
-  const win = { get devicePixelRatio() { return window.devicePixelRatio; }, matchMedia: q => window.matchMedia(q), document: doc, addEventListener: (t, f) => { if (t === 'resize') s.wins.push(f); else window.addEventListener(t, f); }, removeEventListener() {} };
+  const win = { get devicePixelRatio() { return (window.devicePixelRatio || 1) * (sun ? 2 : 1); }, matchMedia: q => window.matchMedia(q), document: doc, addEventListener: (t, f) => { if (t === 'resize') s.wins.push(f); else window.addEventListener(t, f); }, removeEventListener() {} };
   const raf = f => s.raf.push(f), tmo = (f, ms) => { const o = { c: 0 }; const go = () => { if (!o.c) f(); }; if (s === cur) window.setTimeout(() => on() ? go() : s.late.push(go), ms || 0); else s.late.push(() => window.setTimeout(go, ms || 0)); return o; };
   class RO { constructor(f) { this.f = f; this.o = new ResizeObserver(() => { if (s === cur || s.warm) f(); }); s.ros.push(f); } observe(e) { this.o.observe(e); } disconnect() { this.o.disconnect(); } }
   class LW { constructor(u) { this.q = []; s.onAct.push(() => { try { const w = this.w = new Worker(u); w.onmessage = e => this.onmessage && this.onmessage(e); w.onerror = e => this.onerror && this.onerror(e); this.q.forEach(m => w.postMessage(m)); } catch (e) { this.onerror && this.onerror(e); } }); } postMessage(m) { this.w ? this.w.postMessage(m) : this.q.push(m); } }
@@ -3198,7 +3237,8 @@ function walk(dt) {
 function arrive(s) { if (pulse) pulse.visible = false; ceil.visible = front.visible = true; if (s.deep) veil(); swap(s); if (planQ) { planQ = false; setPlan(true); } }
 function swap(s) {
   if (cur && cur !== s) { cur.ov.hidden = true; if (!cur.dk.hidden) leave(cur); } const first = !s.seen; init(s); cur = s; s.seen = true; if (R) { setOrigin(s); setLamp(s); } s.ov.hidden = s.dk.hidden = false; s.ov.classList.remove('moving');
-  E('dscroll').scrollTop = 0; fit(s); if (first) s.onAct.forEach(f => f()); const l = s.late; s.late = []; l.forEach(f => f()); head(s); try { history.replaceState(null, '', '#' + s.hash); } catch (e) { }
+  E('dscroll').scrollTop = 0; fit(s); if (first) s.onAct.forEach(f => f()); const l = s.late; s.late = []; l.forEach(f => f()); head(s); try { history.replaceState(null, '', '#' + (sun ? 'sunum-' + (sun.i + 1) : s.hash)); } catch (e) { }
+  if (sun) adimBas();
 }
 /* paneller görünür olunca boyut değişimini istasyona bildir */
 const fit = s => { s.wins.forEach(f => f()); s.ros.forEach(f => f()); };
@@ -3222,7 +3262,7 @@ let adapt = true;
 let last = 0, sum = 0, cnt = 0, ups = 0;
 function loop(now) {
   requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(.05, Math.max(0, raw)); last = now; if (document.hidden) return;
-  if (move) walk(dt); else if (planOn) planDraw(dt); else if (cur) tick(cur, now);
+  if (move) walk(dt); else if (planOn) planDraw(dt); else if (cur) { if (sun) oynat(dt); tick(cur, now); }
   if (raw > 1 || !R || !adapt) return; sum += Math.min(raw, .25); if (++cnt < 45) return; const a = sum / cnt; sum = cnt = 0;
   if (a > .027 && pr > .75) { pr = Math.max(.75, pr * .84); size(); } else if (a < .0175 && pr < maxPR() - .01 && ups < 4) { ups++; pr = Math.min(maxPR(), pr * 1.12); size(); }
 }
@@ -3237,7 +3277,7 @@ function ui() {
   const list = v => { E('list').hidden = !v; E('here').setAttribute('aria-expanded', v); };
   E('here').onclick = () => list(E('list').hidden); E('plan').onclick = () => { list(false); if (planOn) go(cur.i); else setPlan(true); };
   const at = () => move ? move.to.i : cur.i; E('prev').onclick = () => { list(false); go(at() - 1); }; E('next').onclick = () => { list(false); go(at() + 1); };
-  addEventListener('keydown', e => { if (e.key === 'Escape') { list(false); if (planOn) go(cur.i); } if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') E('next').click(); if (e.key === 'ArrowLeft') E('prev').click(); });
+  addEventListener('keydown', e => { if (sun) return tus(e); if (e.key === 'Escape') { list(false); if (planOn) go(cur.i); } if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') E('next').click(); if (e.key === 'ArrowLeft') E('prev').click(); });
   addEventListener('pointerdown', e => { if (!E('list').hidden && !E('nav').contains(e.target)) list(false); });
   const tabs = [...document.querySelectorAll('#tabs [data-t]')], sc = E('dscroll'), sec = t => cur.dk.querySelector('.sec[data-t="' + t + '"]');
   tabs.forEach(b => b.onclick = () => { sc.scrollTo({ top: b.dataset.t === 'ayar' ? 0 : sec(b.dataset.t).offsetTop - 8, behavior: calm ? 'auto' : 'smooth' }); });
@@ -3245,11 +3285,66 @@ function ui() {
   E('wide').onclick = () => { const v = E('app').classList.toggle('wide'); E('wide').textContent = v ? 'Daralt' : 'Genişlet'; E('wide').setAttribute('aria-pressed', v); };
   const st = E('stage'); let d = null; st.addEventListener('pointerdown', e => { if (planOn && !e.target.closest('button')) d = [e.clientX, pt]; }); addEventListener('pointermove', e => { if (d) pt = Math.max(X0 + 650, Math.min(X1 - 650, d[1] - (e.clientX - d[0]) * 1900 / st.clientHeight)); }); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { d = null; });
   st.addEventListener('wheel', e => { if (planOn) { e.preventDefault(); pt = Math.max(X0 + 650, Math.min(X1 - 650, pt + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 2)); } }, { passive: false });
-  addEventListener('hashchange', () => { const s = ST.find(q => '#' + q.hash === location.hash); if (s && s !== cur) go(s.i); });
+  addEventListener('hashchange', () => { if (sunNo() >= 0) { sunumAc(sunNo()); return; } const s = ST.find(q => '#' + q.hash === location.hash); if (s && s !== cur) go(s.i); });
+}
+
+/* ---------- sunum: deney adım adım kendini oynatır, sunan kişi tuşla ilerler ---------- */
+let AD = [], sun = null;
+const sunNo = () => { const m = /^#sunum(?:-(\d+))?$/.exec(location.hash); return m && AD.length ? Math.min(AD.length, Math.max(1, +m[1] || 1)) - 1 : -1; };
+/* adımın istasyona komut verdiği araçlar: hepsi sayfadaki gerçek denetimleri kullanır */
+function arac(s) {
+  const el = id => E('s' + s.id + '-' + id), ev = (e, t) => e.dispatchEvent(new Event(t, { bubbles: true }));
+  return { t: 0, m: {}, el, txt: id => el(id).textContent, has: (id, c) => el(id).classList.contains(c), click: id => el(id).click(),
+    get: (id, v) => { const e = el(id); if (v !== undefined && e.value !== String(v)) e.value = v; return e.value; },
+    put: (o, force) => { for (const k in o) { const e = el(k), c = e.type === 'checkbox'; if (!force && (c ? e.checked === o[k] : +e.value === +o[k] || e.value === String(o[k]))) continue; if (c) e.checked = o[k]; else e.value = o[k]; ev(e, 'input'); ev(e, 'change'); } },
+    val: k => { for (const d of el('vals').children) if (d.children[0].textContent === k) return d.children[1].textContent; return ''; },
+    fmt: (x, d) => (x || 0).toFixed(d).replace('.', ','), on: i => { E('pm').querySelectorAll('li').forEach((l, j) => { l.classList.toggle('on', j === i); }); } };
+}
+function sunumAc(i) { if (!sun) { sun = { i: -1 }; E('app').classList.add('sunum'); E('dock').hidden = E('nav').hidden = E('list').hidden = true; E('ppan').hidden = E('pbar').hidden = false; try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { if (sun) sun.kilit = w; else w.release(); }).catch(() => { }); } catch (e) { } } adim(i); }
+function sunumKapat() { if (!sun) return; grafikGeri(); etiket(null); if (sun.kilit) sun.kilit.release().catch(() => { }); const s = ST[AD[sun.i].s]; sun = null; E('app').classList.remove('sunum'); E('dock').hidden = E('nav').hidden = false; E('ppan').hidden = E('pbar').hidden = true; if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); if (R) size(); fit(s); head(move ? move.to : cur); try { history.replaceState(null, '', '#' + s.hash); } catch (e) { } }
+function grafikGeri() { if (sun && sun.g) { sun.g.c.removeAttribute('style'); sun.g.yer.replaceWith(sun.g.c); sun.g = null; } }
+/* istasyonun kendi grafiği bilgi kutusuna taşınır; yazıları uzaktan okunsun diye büyütülür */
+function grafik(id) { grafikGeri(); const w = E('pg'); w.hidden = !id; if (!id) return; const c = E(id), yer = document.createComment(''); c.replaceWith(yer); w.append(c); sun.g = { c, yer }; olcek(); }
+function olcek() { if (!sun || !sun.g) return; const w = E('pg'), W = w.clientWidth, H = w.clientHeight; if (!W || !H) return; const z = Math.max(1, Math.min(2.6, W / 365, H / 175)); Object.assign(sun.g.c.style, { width: W / z + 'px', height: H / z + 'px', transform: 'scale(' + z + ')', transformOrigin: '0 0', display: 'block' }); }
+const etiket = (l, s = cur) => s && s.ov.querySelectorAll('.lbl').forEach(e => e.classList.toggle('yok', !!l && !l.some(q => e.textContent.startsWith(q))));
+function adim(i) {
+  i = Math.max(0, Math.min(AD.length - 1, i)); const A = AD[i], s = ST[A.s], ayni = cur === s && !move && !planOn; grafikGeri(); if (cur) etiket(null); sun.i = i; sun.a = null; panel(A, i);
+  if (ayni) { try { history.replaceState(null, '', '#sunum-' + (i + 1)); } catch (e) { } adimBas(); return; }
+  if (R) { init(s); if (s !== cur && s.controls[0] && A.cam) { s.controls[0].object.position.copy(kam(A.cam)); s.controls[0].target.set(...A.cam[1]); } }
+  go(A.s);
+}
+const kam = c => { const t = V(...c[1]), a = cam.aspect; return V(...c[0]).sub(t).multiplyScalar(a < 1.15 ? Math.min(1.5, 1.15 / a) : 1).add(t); };
+function adimBas() {
+  const A = AD[sun.i], s = ST[A.s]; if (cur !== s) return; const a = sun.a = arac(s); sun.live = 0; if (a.has('labels', 'off')) a.click('lab'); etiket(A.lab || [], s); A.gir(a); grafik(A.g ? 's' + s.id + '-' + A.g : null); fit(s);
+  const o = s.controls[0]; sun.tw = A.cam && o ? { p0: o.object.position.clone(), t0: o.target.clone(), p1: kam(A.cam), t1: V(...A.cam[1]), k: 0 } : null;
+}
+function oynat(dt) {
+  const a = sun.a, A = AD[sun.i], w = sun.tw; if (!a) return; a.t += dt;
+  if (w) { w.k = Math.min(1, w.k + dt / 1.8); const e = smooth(w.k), o = ST[A.s].controls[0]; o.object.position.lerpVectors(w.p0, w.p1, e); o.target.lerpVectors(w.t0, w.t1, e); if (w.k >= 1) sun.tw = null; }
+  A.kare(a); if ((sun.live -= dt) <= 0) { sun.live = .12; etiket(A.lab || []); const L = A.live ? A.live(a).filter(Boolean) : []; E('plive').innerHTML = L.map(q => '<div><span>' + q[0] + '</span><b>' + q[1] + '</b></div>').join(''); }
+}
+function panel(A, i) {
+  let k = i; while (!AD[k].d) k--; const n = AD.filter((q, j) => q.d && j <= i).length, s = ST[A.s]; const son = i === AD.length - 1;
+  E('pw').textContent = n + '. deney: ' + AD[k].d + ' · ' + s.yer; E('pb').textContent = A.b.replace(/(\d) °/, '$1\u00a0°'); E('pm').className = A.n ? 'sira' : '';
+  E('pm').innerHTML = A.m.map(q => '<li><b>' + q[0] + '</b><span>' + q[1].replace(/(\d) (°C|µs|Gy|cm)/g, '$1\u00a0$2') + (q[2] ? ' <i>' + q[2] + '</i>' : '') + '</span></li>').join('');
+  E('plej').innerHTML = (A.lej || []).map(q => '<span><i style="background:' + q[1] + '"></i>' + q[0] + '</span>').join(''); E('plej').hidden = !A.lej; E('pnot').textContent = A.not || ''; E('pnot').hidden = !A.not; E('plive').innerHTML = ''; E('pg').hidden = !A.g; E('pic').scrollTop = 0;
+  E('pgeri').disabled = !i; E('pileri').textContent = son ? 'Sunumu bitir' : AD[i + 1].d ? 'Sonraki deney ›' : 'İleri ›';
+  E('pyol').querySelectorAll('button').forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('gecti', j < i); if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+}
+const ileri = () => sun.i === AD.length - 1 ? sunumKapat() : adim(sun.i + 1), geri = () => { if (sun.i) adim(sun.i - 1); };
+const tamEkran = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => { }); };
+function tus(e) {
+  if (e.altKey || e.ctrlKey || e.metaKey) return; const k = e.key, btn = e.target.closest && e.target.closest('#pyol,#pbar button'), f = k === 'ArrowRight' || k === 'PageDown' || k === 'ArrowDown' || ((k === ' ' || k === 'Enter') && !btn) ? (e.repeat ? () => { } : () => sun.i < AD.length - 1 && adim(sun.i + 1)) : k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp' || k === 'Backspace' ? (e.repeat ? () => { } : geri) : k === 'r' || k === 'R' ? () => adim(sun.i) : k === 'f' || k === 'F' ? tamEkran : k === 'Escape' ? sunumKapat : null;
+  if (f) { e.preventDefault(); f(); }
+}
+function sunumKur(l) {
+  AD = l; let g = null; l.forEach((A, i) => { if (A.d) { g = document.createElement('div'); const t = document.createElement('span'); t.textContent = A.d; g.append(t); E('pyol').append(g); } const b = document.createElement('button'); b.setAttribute('aria-label', A.b); b.title = A.b; b.onclick = () => { b.blur(); adim(i); }; g.append(b); });
+  const bas = (id, f) => { E(id).onclick = () => { E(id).blur(); f(); }; }; bas('pileri', ileri); bas('pgeri', geri); bas('ptekrar', () => adim(sun.i)); bas('ptam', tamEkran); bas('pcik', sunumKapat); bas('sunum', () => sunumAc(0)); bas('sunum2', () => { E('list').hidden = true; sunumAc(0); });
+  if (!document.documentElement.requestFullscreen) E('ptam').hidden = true; new ResizeObserver(() => { olcek(); if (sun && cur) fit(cur); }).observe(E('pg'));
 }
 const wait = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
 async function start() {
-  ui(); const first = ST.find(q => '#' + q.hash === location.hash) || ST[0], bar = k => { E('loadB').style.width = k * 100 + '%'; };
+  ui(); const sn = sunNo(), first = sn >= 0 ? ST[AD[sn].s] : ST.find(q => '#' + q.hash === location.hash) || ST[0], bar = k => { E('loadB').style.width = k * 100 + '%'; };
   try {
     R = new T3.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); R.outputEncoding = T3.sRGBEncoding; R.toneMapping = T3.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T3.PCFSoftShadowMap; R.localClippingEnabled = true; E('cv').append(R.domElement);
     R.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); E('nogl').hidden = false; }); R.domElement.addEventListener('webglcontextrestored', () => { E('nogl').hidden = true; });
@@ -3260,10 +3355,10 @@ async function start() {
   // hızlı cihazda bütün istasyonlar girişte kurulur; yavaşta kalanlar boş zamanda tamamlanır
   const t0 = performance.now(), ord = [first, ...ST.filter(q => q !== first).sort((a, b) => Math.abs(a.i - first.i) - Math.abs(b.i - first.i))]; let k = 0;
   if (R) for (; k < 11 && (k < 2 || performance.now() - t0 < 4500); k++) { init(ord[k]); bar(.15 + .8 * (k + 1) / 11); await wait(); }
-  swap(first); if (R) { light(first, first, 0); show([first], [first.i], 2); R.compile(scene, cam); } bar(1); await wait(); last = performance.now(); requestAnimationFrame(loop); E('load').classList.add('off');
+  swap(first); if (R) { light(first, first, 0); show([first], [first.i], 2); R.compile(scene, cam); } bar(1); await wait(); last = performance.now(); requestAnimationFrame(loop); E('load').classList.add('off'); if (sn >= 0) sunumAc(sn);
   const idle = window.requestIdleCallback || (f => setTimeout(f, 300)), more = () => { while (k < 11 && ord[k].ready) k++; if (k >= 11 || !R) return; if (move || planOn) { setTimeout(more, 600); return; } idle(() => { init(ord[k]); show([cur], [cur.i], 2); setTimeout(more, 700); }, { timeout: 2500 }); }; setTimeout(more, 1500);
 }
-return { def: (id, f) => { defs[id] = f; }, start, ST, go: (i, now) => go(i, now), plan: () => setPlan(true), dbg: { set adapt(v) { adapt = v; }, get R() { return R; }, scene, cam, world, get cur() { return cur; }, get move() { return move; }, get pr() { return pr; }, init, L } };
+return { def: (id, f) => { defs[id] = f; }, sunum: sunumKur, adim: i => sunumAc(i), get sun() { return sun; }, start, ST, go: (i, now) => go(i, now), plan: () => setPlan(true), dbg: { set adapt(v) { adapt = v; }, get R() { return R; }, scene, cam, world, get cur() { return cur; }, get move() { return move; }, get pr() { return pr; }, init, L } };
 })();
 
 </script>
@@ -9570,6 +9665,111 @@ window.__sim = { get S3() { return S3; }, get R() { return R; }, get P() { retur
 }
 
 });
+</script>
+<script>
+/* Sunum akışı: üç ana deney, her biri dört adım. Deney her adımda kendi denetimleriyle canlı çalıştırılır;
+   burada yalnız hangi değerin ne zaman verileceği, kameranın yeri ve bilgi kutusunun metni yazılıdır. */
+LAB.sunum((() => {
+  const num = t => parseFloat(String(t).replace('−', '-').replace(/[^\d,.-]/g, '').replace(',', '.'));
+  /* --- 4 °C su --- */
+  const su = (a, o) => { if (a.has('sweep', 'on')) a.click('sweep'); if (a.has('auto', 'on')) a.click('auto'); a.put(Object.assign({ T: 20, S: 0, Q: 640, sig: 2, r: 5, avg: 100, fc: 1, noise: 3, res: 0, spd: 15 }, o)); };
+  const tau = a => a.txt('clock').includes('µs') ? num(a.txt('clock').split('µs')[0].split('=')[1]) : 0;
+  const atim = (a, sn) => { if (a.t - (a.m.son === undefined ? -99 : a.m.son) >= sn) { a.m.son = a.t; a.click('fire'); return true; } return false; };
+  /* --- FLASH --- */
+  const fl = (a, o, gor) => { a.put(Object.assign({ kap: 'cam', tur: 1000, D: 30, sig: 5, dr: 0.2, o2: 258, leak: false, nz: 0.1, nr: 5 }, o)); if (!a.has(gor, 'on')) a.click(gor); };
+  const oran = a => a.val('Oran, ' + { cam: 'Borosilikat cam', kuv: 'Kuvars', ps: 'PS küvet', pp: 'PP tüp' }[a.get('kap')]) || a.val('Oran, cam');
+  /* --- çözelti --- */
+  const cz = (a, o) => { a.get('cam', 'hucre'); a.put(Object.assign({ sol: 'KI', w: 20, t: 2, E: 3, nat: 'mol', sel: true, rate: 2000, mag: 60 }, o), true); if (a.txt('run') === 'Devam et') a.click('run'); };
+
+  return [
+  { d: 'Suda 4 °C testi', s: 0, b: 'Elektron atımının sesi 4 °C’de kaybolur mu?',
+    m: [['Olay', 'Kısa bir elektron atımı suyu bir anda çok az ısıtır. Isınan su genleşir ve bir basınç dalgası, yani ses oluşur.'],
+      ['Neden 4 °C?', 'Sesin büyüklüğü suyun ısıl genleşmesine bağlıdır. Su 4 °C’de en yoğundur; bu sıcaklıkta ısınınca genleşmez.'],
+      ['Soru', 'Su 4 °C’ye geldiğinde elektron atımının sesi de sıfıra iner mi?']],
+    cam: [[-105, 172, 150], [8, 108, 14]], lab: ['Su kabı', 'Hidrofon', 'USB osiloskop'],
+    live: a => [['Su sıcaklığı', a.txt('oT')], ['Bir atımın ısıtması', a.val('Atım başına ısınma')], ['Basınç tepesi', a.val('İlk tepe (hidrofon)')]],
+    gir: a => su(a), kare: a => { atim(a, 9); } },
+  { s: 0, b: 'Sesin oluşması ve ölçülmesi',
+    n: 1, m: [['1', 'Elektron atımı su kabından geçer.'], ['2', 'Işının geçtiği ince çizgi ısınır ve genleşir.'], ['3', 'Basınç dalgası ışının çevresinde halka gibi yayılır.'],
+      ['4', '5 cm uzaktaki hidrofon dalgayı yaklaşık 34 µs sonra algılar. Atım anındaki elektrik gürültüsü o sırada bitmiştir.']],
+    cam: [[-34, 141, 46], [0, 119, 1]], lab: ['Hidrofon'], g: 'scope',
+    live: a => [['Atımdan sonra geçen süre', a.fmt(tau(a), 1) + ' µs']],
+    gir: a => su(a), kare: a => { const t = tau(a); a.get('spd', t < 42 ? 5 : 50); if (a.t > .4 && (a.m.son === undefined || a.t - a.m.son > 14)) { a.m.son = a.t; a.click('fire'); } a.on(a.m.son === undefined || t <= 0 ? 0 : t < 2 ? 1 : t < 32 ? 2 : 3); } },
+  { s: 0, b: 'Deney: ısınan suda ses ölçümü',
+    m: [['Yöntem', 'Kap 0,5 °C’den başlar ve kendiliğinden, yavaşça ısınır. Her atımda sıcaklık ve ses kaydedilir. Tesiste bu saatler sürer.'],
+      ['Grafik', 'Her sarı nokta bir sanal ölçümdür. Sinyal 4 °C’nin altında ters işaretlidir ve 4 °C’de sıfırdan geçer.', 'model']],
+    cam: [[20, 134, 34], [0, 119, 3]], lab: ['Hidrofon'], g: 'amp',
+    live: a => [['Su sıcaklığı', a.txt('oT')], ['Basınç tepesi', a.val('İlk tepe (hidrofon)')], a.m.bit ? ['Bulunan sıfır noktası', (a.txt('swInfo').match(/yaklaşık ([\d,]+ °C)/) || [, '–'])[1]] : null],
+    gir: a => su(a, { T: 0.5 }),
+    kare: a => { if (a.t > 1.2 && !a.m.bas) { a.m.bas = 1; a.click('sweep'); } else if (a.m.bas && !a.m.bit && !a.has('sweep', 'on')) { a.m.bit = a.t; } // tarama bitince 4 °C ve 20 °C sırayla gösterilir
+      if (a.m.bit && atim(a, 9)) { a.m.k = !a.m.k; a.put({ T: a.m.k ? 4 : 20 }); } } },
+  { s: 0, b: 'Beklenen sonuç, yenilik ve riskler',
+    m: [['Tahmin', 'Saf suda ses 4 °C’de kaybolur. Tuzlu suda sıfır noktası 0 °C’nin altına kayar; aynı sıcaklıkta ses duyulur. Tuzlu su bu yüzden kontrol deneyidir.', 'model'],
+      ['Yeni olan', 'Protonlarla yapılan benzer deneyde 4 °C yakınında küçük bir sinyal kaldı ve nedeni kesinleşmedi. Elektronla bakmak bu soruyu sınar.'],
+      ['Risk', 'Ses kabın duvarlarından yansır. Bu yüzden yalnız ilk gelen dalga ölçülür.'], ['Maliyet', '100–400 €, en büyük kalem osiloskop.', 'tahmin']],
+    cam: [[-52, 146, 62], [0, 117, 6]], lab: ['Su kabı', 'Hidrofon'],
+    live: a => [['Işındaki su', num(a.txt('oS')) > 1 ? 'tuzlu, 4 °C' : 'saf, 4 °C'], ['Basınç tepesi', a.val('İlk tepe (hidrofon)')]],
+    gir: a => su(a, { T: 4 }), kare: a => { if (atim(a, 9)) { a.m.k = !a.m.k; a.put({ S: a.m.k ? 0 : 29 }); } } },
+
+  { d: 'FLASH kimyası', s: 1, b: 'Aynı doz, çok farklı süre',
+    m: [['FLASH', 'Kanser tedavisi için araştırılan bir yöntem: aynı doz çok kısa sürede verilir. Hayvan deneylerinde sağlıklı doku daha az zarar gördü. Nedeni henüz bilinmiyor.'],
+      ['Süre', 'Normal ışınlamada 30 Gy yaklaşık 150 saniyede, FLASH’ta yaklaşık 50 nanosaniyede verilir.'],
+      ['Soru', 'Işınlanan suda hidrojen peroksit (H₂O₂) oluşur. FLASH bunu 1962’deki ölçümde artırdı (1,6 kat), 2022’dekinde azalttı (0,66 kat). Bu fark nereden geliyor?']],
+    cam: [[-20, 13, 39], [-4, .8, 0]], lab: ['ışın çıkış', 'radyokromik', 'numune robotu'],
+    live: a => [['Işınlama', a.m.f ? 'FLASH' : 'normal'], ['Verilen doz', (a.txt('clock').match(/([\d,]+) Gy/) || [, '0'])[1] + ' Gy'], ['Geçen süre', a.m.f ? (/verilen/.test(a.txt('clock')) ? '0,00000005 s' : '0 s') : a.m.n ? '150 s' : (a.txt('clock').match(/([\d,]+) s/) || [, '0'])[1] + ' s']],
+    gir: a => fl(a, {}, 'vMac'),
+    kare: a => { const t = a.t % 27, k = t < 1 ? 0 : t < 17 ? 1 : 2; if (k !== a.m.k) { a.m.k = k; if (k === 1) { a.m.f = 0; a.m.n = 0; a.click('fireC'); } if (k === 2) { a.m.f = 1; a.click('fire'); } } if (k === 1 && t > 13.5) a.m.n = 1; } },
+  { s: 1, b: 'Suyun içinde: radikaller ve H₂O₂',
+    m: [['Olay', 'Işın su moleküllerini parçalar ve çok kısa ömürlü radikaller oluşur. İki •OH radikali birleşince H₂O₂ oluşur.'],
+      ['Solda', 'Normal hızda elektronlar tek tek gelir. Bir iz söndükten sonra öteki gelir, radikalleri karşılaşmaz.'],
+      ['Sağda', 'FLASH’ta çok sayıda elektron aynı anda gelir. Farklı izlerin radikalleri birbiriyle tepkimeye girer.']],
+    lej: [['•OH', '#ff6a5a'], ['sulu elektron', '#4FD8E8'], ['H₂O₂', '#F2B544'], ['O₂•⁻', '#B79CFF']], lab: ['Normal doz', 'FLASH'], not: 'Küpün kenarı 200 nanometredir. Moleküller görünsün diye yaklaşık 10 kat büyük çizilir.',
+    live: a => { const h = a.el('cmp').rows; return [['Süre', a.txt('clock').split('·')[0].replace('t =', '').trim()], ['Farklı izler arası tepkime', h.length > 1 ? 'normal ' + h[1].cells[1].textContent + ', FLASH ' + h[1].cells[2].textContent.replace(' …', '') : '–']]; },
+    gir: a => { fl(a, {}, 'vMic'); }, kare: a => { const c = a.txt('clock'); if (/µs/.test(c) && num(c.split('µs')[0].split('=')[1]) >= 9.99) { a.m.b = a.m.b || a.t; if (a.t - a.m.b > 7) { a.m.b = 0; a.click('fire'); } } else a.m.b = 0; } },
+  { s: 1, b: 'Kabın sonuca etkisi',
+    m: [['Fikir', 'Plastikten suya organik madde geçebilir ve •OH radikalini yakalar. Buradaki miktarlar ölçüm değildir.', 'varsayım'],
+      ['Grafik', 'Oran 1’in altındaysa FLASH daha az H₂O₂ verir. Organik madde arttıkça oran 1’in altına iner.', 'model']],
+    cam: [[-15.5, 6.5, 17], [.8, -.6, -.2]], lab: ['Borosilikat', 'Kuvars', 'PP', 'PS'], g: 'c2',
+    live: a => [['Işındaki kap', { cam: 'cam', kuv: 'kuvars', ps: 'polistiren (PS)', pp: 'polipropilen (PP)' }[a.get('kap')]], ['FLASH / normal', oran(a)]],
+    gir: a => fl(a, {}, 'vMac'), kare: a => { const k = Math.floor(a.t / 7), f = a.t % 7; if (k !== a.m.k) { a.m.k = k; a.m.v = 0; a.put({ kap: ['cam', 'kuv', 'ps', 'pp'][k % 4] }); } if (f > 1.6 && !a.m.v) { a.m.v = 1; a.click('fire'); } } },
+  { s: 1, b: 'Ölçüm planı, yenilik ve riskler',
+    m: [['Plan', 'Aynı su dört kapta, iki doz hızında ve iki oksijen koşulunda beşer kez ışınlanır: 80 ışınlama. H₂O₂, renk veren bir ayıraçla ölçülür.'],
+      ['Yeni olan', '2025 tarihli derleme, farkın kaptan gelebileceğini ve bunun denenmediğini yazıyor.'],
+      ['Risk', 'Fark küçük çıkabilir, bu yüzden beş tekrar yapılır. Fark çıkmazsa bu açıklama elenmiş olur; bu da bir sonuçtur.'], ['Maliyet', '150–400 €, en büyük kalem spektrofotometre.', 'tahmin']],
+    cam: [[27, 13, 24], [-1, 3, 0]], lab: ['numune robotu', 'radyokromik'], not: 'Ölçülen oranlar yapay veridir: model değerine %10 rastgele hata eklenmiştir.',
+    live: a => { const o = [...a.txt('t3').matchAll(/(\d+,\d+ ± \d+,\d+)/g)].map(x => x[1]); return [['Ölçülen oran, cam', o[0] || '–'], ['Ölçülen oran, PP', o[1] || '–']]; },
+    gir: a => fl(a, { kap: 'pp' }, 'vMac'), kare: a => { const k = Math.floor(a.t / 5); if (k !== a.m.k) { a.m.k = k; if (k) a.click('meas'); a.click('fire'); } } },
+
+  { d: 'Çözelti bileşimi', s: 5, b: 'Elektronun sapması çözeltiyi anlatır mı?',
+    m: [['Olay', 'Elektron sıvıdan geçerken atom çekirdeklerinin yanında çok küçük açılarla sapar. Ağır atomlar daha çok saptırır.'],
+      ['Ölçüm', 'Hücrenin önündeki ve arkasındaki üçer silikon düzlem elektronun yolunu kaydeder. İki yol arasındaki açı sapmadır.'],
+      ['Soru', 'Yalnız bu açılara bakarak çözeltinin derişimi bulunabilir mi?']],
+    cam: [[-19, 149, 47], [1, 122, 0]], lab: ['Ön teleskop', 'Arka teleskop', 'Işındaki hücre'], not: 'Çizimde açılar 150 kat büyütülmüştür. Gerçek sapma yaklaşık 1 miliradyandır: 1 metre ötede 1 milimetre.',
+    live: a => [['Işındaki hücre', 'KI %20'], ['Elektron momentumu', a.txt('oE')]],
+    gir: a => { cz(a, { mag: 150 }); a.click('one'); a.m.son = 0; }, kare: a => { if (a.t - a.m.son > 4.5) { a.m.son = a.t; a.click('one'); } } },
+  { s: 5, b: 'Sapma açılarının dağılımı',
+    m: [['Dağılım', 'Tek elektronun açısı rastgeledir, binlercesi çan eğrisi oluşturur. Derişim artınca eğrinin genişliği θ₀ de artar.'],
+      ['Ağır atom', '%20 potasyum iyodür (KI) çözeltisinde iyot kütlenin %15’i, saçılmanın %42’sidir.', 'hesap']],
+    cam: [[-52, 158, 92], [14, 117, -14]], lab: ['Işındaki hücre', 'Canlı veri'], g: 'hist',
+    live: a => [['Işındaki hücre', { su: 'saf su', KI: 'KI %' + a.get('w') }[a.get('sol')]], ['Genişlik θ₀', a.val('Ölçülen θ₀ (net)')]],
+    gir: a => { a.m.k = 0; cz(a, { sol: 'su', rate: 2000 }); }, kare: a => { const k = Math.floor(a.t / 10); if (k !== a.m.k) { a.m.k = k; a.put([{ sol: 'su' }, { sol: 'KI', w: 20 }, { sol: 'KI', w: 40 }][k % 3]); } } },
+  { s: 5, b: 'Deney: on hücrelik ölçüm',
+    m: [['Yöntem', 'Tuz, KI ve şeker çözeltileri sırayla ışına girer. Her genişlik saf suyunkine bölünür.'],
+      ['İki hesap', 'Highland (kesik çizgi) ve Molière (düz çizgi) %40 KI’de %3,5 kadar ayrılır. Ölçüm doğru olanı arar.'],
+      ['Noktalar', 'Molière hesabıyla üretilmiş yapay veridir.']],
+    cam: [[10, 160, 58], [2, 116, -2]], lab: ['Işındaki hücre'], g: 'ratio',
+    live: a => [['Işındaki hücre', a.m.bit ? 'program bitti' : a.txt('swInfo').split(': ')[1] || '–'], ['Ölçülen oran (su = 1)', a.val('Ölçülen oran (su = 1)')]],
+    gir: a => { cz(a); a.click('reset'); }, kare: a => { if (a.t > 1 && !a.m.bas) { a.m.bas = 1; a.click('sweep'); } else if (a.m.bas && !a.has('sweep', 'on')) a.m.bit = 1; } },
+  { s: 5, b: 'Gizli numune, yenilik ve riskler',
+    m: [['Kör test', 'Derişimi ekipten saklanan bir çözelti ışına konur. Değer yalnız saçılmadan bulunur, sonra zarf açılır.'],
+      ['Yeni olan', 'Benzer ölçümler katı levhalarla yapıldı. Taramamızda çözelti bileşimiyle yapılmış bir ölçüme rastlamadık.'],
+      ['Risk', 'Sıvıda enerji kaybeden elektronlar daha çok sapar ve genişliği büyütür. Önlem: ince hücre ve mıknatısla enerji seçimi.'], ['Maliyet', '100 €’dan az. Teleskop ve mıknatıs tesiste hazır.', 'tahmin']],
+    cam: [[-105, 195, 215], [92, 106, 0]], lab: ['Dipol mıknatıs', 'Işındaki hücre', 'Durdurucu'],
+    live: a => { const i = a.txt('info'), b = i.match(/bulunan derişim: (%[\d,]+ ± [\d,]+)/), z = i.match(/Zarftaki değer: (%[\d,]+)/); return [['Saçılmadan bulunan', b ? b[1] : 'ölçülüyor'], ['Zarftaki değer', z ? z[1] : 'kapalı']]; },
+    gir: a => { cz(a, { rate: 2000 }); a.click('blind'); a.m.son = 0; a.m.z = 0; }, kare: a => { const t = a.t - a.m.son; if (t > 14 && !a.m.z) { a.m.z = 1; a.click('blind'); } if (t > 24) { a.m.z = 0; a.m.son = a.t; a.click('blind'); } } }
+  ];
+})());
+
 </script>
 <script>LAB.start();</script>
 </body>

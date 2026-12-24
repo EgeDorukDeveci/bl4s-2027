@@ -144,6 +144,7 @@ dd{margin:2px 0 0;font-size:16px;line-height:1.5}
 .lab-pic img{width:100%;min-height:200px;object-fit:cover}
 .lab-txt{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 40px;margin-top:24px}
 .lab-txt > div{flex:1 1 440px}
+.lab-txt > .acts{flex:0 1 auto;margin-top:0}
 .lab-txt h2{font-size:clamp(28px,3.4vw,44px)}
 .lab-txt p{color:var(--soft);max-width:60ch;margin-top:12px}
 .lab-txt .note{color:var(--muted);margin-top:8px}
