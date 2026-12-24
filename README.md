@@ -3,6 +3,7 @@
 CERN Beamline for Schools 2027 için on bir deney fikrinin sitesi. Düz HTML; derleme adımı yoktur, `index.html` ana sayfadır.
 
 - `00-termoakustik/` ile `10-radyo-cherenkov/`: her fikrin sayfası, sunumu (HTML ve PowerPoint) ve 3B simülasyonu
+- `laboratuvar/`: bütün deneylerin aynı salonda durduğu gezilebilir 3B laboratuvar
 - `belgeler/`: PDF belgeler
 - `assets/`: stil, yazı tipleri ve görseller
 
