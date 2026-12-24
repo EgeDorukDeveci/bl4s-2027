@@ -317,12 +317,15 @@ h1{font-size:25px;line-height:1.15}
 #pic{overflow-y:auto;min-height:0;flex:0 1 auto}
 #pw{margin:0 0 .5em;color:var(--amber);font-size:calc(var(--u)*1.7)}
 #pb{margin:0 0 .55em;font-size:calc(var(--u)*3);line-height:1.12}
-#pm{list-style:none;margin:0;padding:0;font-size:calc(var(--u)*2);line-height:1.36}
+#pm{list-style:none;margin:0;padding:0;font-size:calc(var(--u)*var(--m,2));line-height:1.36}
 #pm li{margin:0 0 .62em}#pm li:last-child{margin-bottom:0}
 #pm b{display:block;color:var(--cyan);font-weight:600;font-size:.86em;line-height:1.3}
 #pm i{font-style:normal;font-size:.72em;color:var(--amber);border:1px solid currentColor;border-radius:4px;padding:.05em .4em;white-space:nowrap;vertical-align:.12em}
 #pm.sira li{display:flex;gap:.7em;align-items:baseline;opacity:.5;transition:opacity .25s}#pm.sira li.on{opacity:1}
 #pm.sira b{flex:none;width:1.7em;height:1.7em;line-height:1.62em;text-align:center;border:1px solid var(--line);border-radius:50%;font-size:.9em}#pm.sira li.on b{background:var(--cyan);color:#06121a;border-color:var(--cyan)}
+#pm.vur li{opacity:.5;transition:opacity .25s}#pm.vur li.on{opacity:1}#pm.vur li.on b{color:var(--amber)}
+#pet{position:absolute;left:0;top:0;z-index:3;pointer-events:none;background:#ffc24d;color:#14100a;font:600 calc(var(--u)*2.1)/1.2 'Space Grotesk',Arial,sans-serif;padding:.3em .65em;border-radius:6px;white-space:nowrap}
+#plej.parca{gap:calc(var(--u)*.6);margin-top:calc(var(--u)*1.8)}#plej.parca span{border:1px solid var(--line);border-radius:6px;padding:.2em .6em;font-size:calc(var(--u)*1.5);color:var(--muted)}#plej.parca span.gecti{color:var(--ink)}#plej.parca span.on{border-color:var(--amber);color:var(--amber)}
 #pg{flex:1 1 calc(var(--u)*24);min-height:calc(var(--u)*20);max-height:calc(var(--u)*36);overflow:hidden;position:relative;border-radius:8px;background:#0E1524}
 #plej{display:flex;flex-wrap:wrap;gap:.3em 1.3em;margin-top:1em;font-size:calc(var(--u)*1.8);color:var(--soft)}#plej i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.45em}
 #plive{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.8) calc(var(--u)*2.6);margin-top:auto;padding-top:calc(var(--u)*1.1);border-top:1px solid var(--line);min-height:calc(var(--u)*5.6)}
@@ -331,15 +334,15 @@ h1{font-size:25px;line-height:1.15}
 #pbar{grid-area:pbar;display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg2);border-top:1px solid var(--line)}
 #pbar>button{min-height:46px;padding:0 16px;flex:none}#pbar>button:disabled{opacity:.4}#pileri{min-width:150px}
 #pyol{flex:1;display:flex;justify-content:center;gap:26px;min-width:0}
-#pyol div{display:flex;align-items:center;gap:2px;color:var(--soft);font-size:14.5px;white-space:nowrap}#pyol span{margin-right:8px}
-#pyol button{min-height:0;width:26px;height:32px;padding:0;border:0;background:transparent;display:grid;place-items:center}
+#pyol div{display:flex;align-items:center;gap:2px;color:var(--soft);font-size:14.5px;white-space:nowrap}#pyol span{margin-right:8px;display:none}#pyol .on span{display:inline}
+#pyol button{min-height:0;width:22px;height:32px;padding:0;border:0;background:transparent;display:grid;place-items:center}
 #pyol button::after{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--muted);box-sizing:border-box}#pyol button.gecti::after{background:var(--muted)}#pyol button.on::after{background:var(--cyan);border-color:var(--cyan)}
 @media(max-width:1440px){#pyol{gap:16px}#pyol div{font-size:13.5px}#pbar>button{padding:0 11px}#pileri{min-width:138px}}
-@media(max-width:1240px){#pyol span{display:none}#pyol{gap:14px}}
+@media(max-width:1240px){#pyol .on span{display:none}#pyol{gap:12px}#pyol button{width:18px}}
 @media(max-width:860px),(max-aspect-ratio:1/1){
 #app.sunum{--u:9px;grid-template:"stage" 40vh "ppan" minmax(0,1fr) "pbar" auto / minmax(0,1fr);grid-template-rows:40dvh minmax(0,1fr) auto}
 #ppan{border-left:0;border-top:1px solid var(--line);overflow-y:auto;padding:16px;gap:14px}#pic{overflow:visible;flex:none}#pg{flex:none;height:230px;max-height:none}#plive{margin-top:0}
-#pbar{gap:6px;padding:8px;flex-wrap:wrap}#pyol{order:-1;flex:1 0 100%;gap:12px}#pyol button{width:22px;height:20px}#ptam{display:none}#pileri{flex:1!important;min-width:0}#pbar>button{padding:0 12px}
+#pbar{gap:6px;padding:8px;flex-wrap:wrap}#pyol{order:-1;flex:1 0 100%;gap:12px}#pyol button{width:13px;height:20px}#pyol button::after{width:9px;height:9px}#ptam{display:none}#pm{font-size:18px}#pileri{flex:1!important;min-width:0}#pbar>button{padding:0 12px}
 .sunum .lbl{font-size:12px}
 }
 .sunum #site{display:none!important}
@@ -646,6 +649,7 @@ if (typeof module !== 'undefined') module.exports = RC;
 </script></div>
 <div id="planLab"></div>
 <p id="planHint" hidden>Bir istasyona tıklayın. Sürükleyerek salon boyunca kaydırabilirsiniz.</p>
+<div id="pet" hidden></div>
 <div id="veil"></div>
 <a id="site" href="../index.html">Ana sayfa</a>
 <div id="load"><div><p id="loadT">Laboratuvar hazırlanıyor</p><i><b id="loadB"></b></i></div></div>
@@ -3090,7 +3094,7 @@ function sandbox(s) {
   T.WebGLRenderer = function () { if (!R) throw new Error('WebGL yok'); return fake; };
   T.PMREMGenerator = function () { return { fromScene: () => ({ texture: env }), dispose() {} }; };
   T.CSS2DRenderer = function (o) { const r = new T3.CSS2DRenderer(o); return { domElement: r.domElement, setSize: (w, h) => r.setSize(w, h), render: (sc, c) => { if (s === cur && !s.dry && !move) r.render(sc, sc === s.scenes[0] ? cam : c); } }; };
-  T.Scene = class extends T3.Scene { constructor() { super(); s.scenes.push(this); } };
+  s.win = win; T.Scene = class extends T3.Scene { constructor() { super(); s.scenes.push(this); } };
   T.OrbitControls = class extends T3.OrbitControls { constructor(c, d) { super(c, d); s.controls.push(this); } };
   return [win, doc, T, raf, () => {}, tmo, () => {}, RO, LW];
 }
@@ -3262,7 +3266,7 @@ let adapt = true;
 let last = 0, sum = 0, cnt = 0, ups = 0;
 function loop(now) {
   requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(.05, Math.max(0, raw)); last = now; if (document.hidden) return;
-  if (move) walk(dt); else if (planOn) planDraw(dt); else if (cur) { if (sun) oynat(dt); tick(cur, now); }
+  if (move) walk(dt); else if (planOn) planDraw(dt); else if (cur) { if (sun) oynat(dt); tick(cur, now); if (sun) vurguCiz(); }
   if (raw > 1 || !R || !adapt) return; sum += Math.min(raw, .25); if (++cnt < 45) return; const a = sum / cnt; sum = cnt = 0;
   if (a > .027 && pr > .75) { pr = Math.max(.75, pr * .84); size(); } else if (a < .0175 && pr < maxPR() - .01 && ups < 4) { ups++; pr = Math.min(maxPR(), pr * 1.12); size(); }
 }
@@ -3294,21 +3298,21 @@ const sunNo = () => { const m = /^#sunum(?:-(\d+))?$/.exec(location.hash); retur
 /* adımın istasyona komut verdiği araçlar: hepsi sayfadaki gerçek denetimleri kullanır */
 function arac(s) {
   const el = id => E('s' + s.id + '-' + id), ev = (e, t) => e.dispatchEvent(new Event(t, { bubbles: true }));
-  return { t: 0, m: {}, el, txt: id => el(id).textContent, has: (id, c) => el(id).classList.contains(c), click: id => el(id).click(),
+  return { t: 0, m: {}, win: s.win, el, txt: id => el(id).textContent, has: (id, c) => el(id).classList.contains(c), click: id => el(id).click(),
     get: (id, v) => { const e = el(id); if (v !== undefined && e.value !== String(v)) e.value = v; return e.value; },
     put: (o, force) => { for (const k in o) { const e = el(k), c = e.type === 'checkbox'; if (!force && (c ? e.checked === o[k] : +e.value === +o[k] || e.value === String(o[k]))) continue; if (c) e.checked = o[k]; else e.value = o[k]; ev(e, 'input'); ev(e, 'change'); } },
     val: k => { for (const d of el('vals').children) if (d.children[0].textContent === k) return d.children[1].textContent; return ''; },
     fmt: (x, d) => (x || 0).toFixed(d).replace('.', ','), on: i => { E('pm').querySelectorAll('li').forEach((l, j) => { l.classList.toggle('on', j === i); }); } };
 }
 function sunumAc(i) { if (!sun) { sun = { i: -1 }; E('app').classList.add('sunum'); E('dock').hidden = E('nav').hidden = E('list').hidden = true; E('ppan').hidden = E('pbar').hidden = false; try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { if (sun) sun.kilit = w; else w.release(); }).catch(() => { }); } catch (e) { } } adim(i); }
-function sunumKapat() { if (!sun) return; grafikGeri(); etiket(null); if (sun.kilit) sun.kilit.release().catch(() => { }); const s = ST[AD[sun.i].s]; sun = null; E('app').classList.remove('sunum'); E('dock').hidden = E('nav').hidden = false; E('ppan').hidden = E('pbar').hidden = true; if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); if (R) size(); fit(s); head(move ? move.to : cur); try { history.replaceState(null, '', '#' + s.hash); } catch (e) { } }
+function sunumKapat() { if (!sun) return; vurgu(null); if (sun.a && AD[sun.i].cik) AD[sun.i].cik(sun.a); grafikGeri(); etiket(null); if (sun.kilit) sun.kilit.release().catch(() => { }); const s = ST[AD[sun.i].s]; sun = null; E('app').classList.remove('sunum'); E('dock').hidden = E('nav').hidden = false; E('ppan').hidden = E('pbar').hidden = true; if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); if (R) size(); fit(s); head(move ? move.to : cur); try { history.replaceState(null, '', '#' + s.hash); } catch (e) { } }
 function grafikGeri() { if (sun && sun.g) { sun.g.c.removeAttribute('style'); sun.g.yer.replaceWith(sun.g.c); sun.g = null; } }
 /* istasyonun kendi grafiği bilgi kutusuna taşınır; yazıları uzaktan okunsun diye büyütülür */
 function grafik(id) { grafikGeri(); const w = E('pg'); w.hidden = !id; if (!id) return; const c = E(id), yer = document.createComment(''); c.replaceWith(yer); w.append(c); sun.g = { c, yer }; olcek(); }
 function olcek() { if (!sun || !sun.g) return; const w = E('pg'), W = w.clientWidth, H = w.clientHeight; if (!W || !H) return; const z = Math.max(1, Math.min(2.6, W / 365, H / 175)); Object.assign(sun.g.c.style, { width: W / z + 'px', height: H / z + 'px', transform: 'scale(' + z + ')', transformOrigin: '0 0', display: 'block' }); }
 const etiket = (l, s = cur) => s && s.ov.querySelectorAll('.lbl').forEach(e => e.classList.toggle('yok', !!l && !l.some(q => e.textContent.startsWith(q))));
-function adim(i) {
-  i = Math.max(0, Math.min(AD.length - 1, i)); const A = AD[i], s = ST[A.s], ayni = cur === s && !move && !planOn; grafikGeri(); if (cur) etiket(null); sun.i = i; sun.a = null; panel(A, i);
+function adim(i, son) {
+  vurgu(null); if (sun.a && AD[sun.i].cik) AD[sun.i].cik(sun.a); i = Math.max(0, Math.min(AD.length - 1, i)); const A = AD[i], s = ST[A.s], ayni = cur === s && !move && !planOn; grafikGeri(); if (cur) etiket(null); sun.i = i; sun.a = null; sun.p = A.p && son ? A.p.length : 0; panel(A, i);
   if (ayni) { try { history.replaceState(null, '', '#sunum-' + (i + 1)); } catch (e) { } adimBas(); return; }
   if (R) { init(s); if (s !== cur && s.controls[0] && A.cam) { s.controls[0].object.position.copy(kam(A.cam)); s.controls[0].target.set(...A.cam[1]); } }
   go(A.s);
@@ -3316,31 +3320,51 @@ function adim(i) {
 const kam = c => { const t = V(...c[1]), a = cam.aspect; return V(...c[0]).sub(t).multiplyScalar(a < 1.15 ? Math.min(1.5, 1.15 / a) : 1).add(t); };
 function adimBas() {
   const A = AD[sun.i], s = ST[A.s]; if (cur !== s) return; const a = sun.a = arac(s); sun.live = 0; if (a.has('labels', 'off')) a.click('lab'); etiket(A.lab || [], s); A.gir(a); grafik(A.g ? 's' + s.id + '-' + A.g : null); fit(s);
-  const o = s.controls[0]; sun.tw = A.cam && o ? { p0: o.object.position.clone(), t0: o.target.clone(), p1: kam(A.cam), t1: V(...A.cam[1]), k: 0 } : null;
+  if (A.p && sun.p) parca(sun.p); else ucus(A.cam);
+}
+function ucus(c) { const o = ST[AD[sun.i].s].controls[0]; sun.tw = c && o ? { p0: o.object.position.clone(), t0: o.target.clone(), p1: kam(c), t1: V(...c[1]), k: 0 } : null; }
+/* düzenek: sunan kişi ilerledikçe kamera sıradaki parçaya gider, parça köşe çizgileri ve adıyla belirtilir */
+function parca(k) { const A = AD[sun.i], q = k ? A.p[k - 1] : null; sun.p = k; panel(A, sun.i); if (!sun.a) return; etiket(q ? [] : A.lab, cur); vurgu(q); ucus(q ? q.cam : A.cam); }
+let vg = null, vm = null;
+function vurgu(q) {
+  if (vg) { vg.parent.remove(vg); vg.traverse(o => o.geometry && o.geometry.dispose()); vg = null; } const e = E('pet'); e.hidden = true; if (!q || !R || !cur || !cur.main) return;
+  vm = vm || new T3.MeshBasicMaterial({ color: '#ffc24d', transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false });
+  const [x, y, z, w, h, d] = q.kutu, S = [w, h, d], n = Math.max(.07, V(...q.cam[0]).distanceTo(V(...q.cam[1])) * .0042); vg = new T3.Group(); vg.position.set(x, y, z); vg.rotation.y = q.kutu[6] || 0;
+  for (const a of [-1, 1]) for (const b of [-1, 1]) for (const c of [-1, 1]) for (let i = 0; i < 3; i++) { const g = [n, n, n], p = [a * w / 2, b * h / 2, c * d / 2], u = Math.max(n * 3, Math.min(S[i] * .3, Math.max(w, h, d) * .16)); g[i] = u; p[i] -= [a, b, c][i] * (u - n) / 2; const m = new T3.Mesh(new T3.BoxGeometry(...g), vm); m.position.set(...p); m.renderOrder = 30; vg.add(m); }
+  cur.main.add(vg); e.textContent = q.ad; e.hidden = false; vg.userData.q = q;
+}
+function vurguCiz() {
+  if (!vg) return; const q = vg.userData.q, W = E('stage').clientWidth, H = E('stage').clientHeight, e = E('pet'); vm.opacity = .72 + .28 * Math.sin(performance.now() / 260); let x = 0, y = 1e9;
+  for (let i = 0; i < 8; i++) { wp.set((i & 1 ? .5 : -.5) * q.kutu[3], (i & 2 ? .5 : -.5) * q.kutu[4], (i & 4 ? .5 : -.5) * q.kutu[5]).applyAxisAngle(vg.up, q.kutu[6] || 0).add(vg.position).project(cam); x += (wp.x + 1) / 16 * W; y = Math.min(y, (1 - wp.y) / 2 * H); }
+  const w = e.offsetWidth / 2 + 8, h = e.offsetHeight + 10; e.style.transform = 'translate(-50%,-100%) translate(' + Math.max(w, Math.min(W - w, x)).toFixed(1) + 'px,' + Math.max(h, y - 10).toFixed(1) + 'px)';
 }
 function oynat(dt) {
   const a = sun.a, A = AD[sun.i], w = sun.tw; if (!a) return; a.t += dt;
   if (w) { w.k = Math.min(1, w.k + dt / 1.8); const e = smooth(w.k), o = ST[A.s].controls[0]; o.object.position.lerpVectors(w.p0, w.p1, e); o.target.lerpVectors(w.t0, w.t1, e); if (w.k >= 1) sun.tw = null; }
-  A.kare(a); if ((sun.live -= dt) <= 0) { sun.live = .12; etiket(A.lab || []); const L = A.live ? A.live(a).filter(Boolean) : []; E('plive').innerHTML = L.map(q => '<div><span>' + q[0] + '</span><b>' + q[1] + '</b></div>').join(''); }
+  if (A.kare) A.kare(a); if ((sun.live -= dt) <= 0) { sun.live = .12; etiket(sun.p ? [] : A.lab || []); const L = A.live ? A.live(a).filter(Boolean) : []; E('plive').innerHTML = L.map(q => '<div><span>' + q[0] + '</span><b>' + q[1] + '</b></div>').join(''); const p = E('pic'); if (!A.g && p.scrollHeight > p.clientHeight + 2) sigdir(); }
 }
+/* metin, kutuya sığan en büyük boyda yazılır */
+function sigdir() { const p = E('pic'), m = E('pm'); for (const k of AD[sun.i].g ? [2] : [2.6, 2.45, 2.3, 2.15, 2]) { m.style.setProperty('--m', k); if (p.scrollHeight <= p.clientHeight + 1) break; } }
 function panel(A, i) {
-  let k = i; while (!AD[k].d) k--; const n = AD.filter((q, j) => q.d && j <= i).length, s = ST[A.s]; const son = i === AD.length - 1;
-  E('pw').textContent = n + '. deney: ' + AD[k].d + ' · ' + s.yer; E('pb').textContent = A.b.replace(/(\d) °/, '$1\u00a0°'); E('pm').className = A.n ? 'sira' : '';
-  E('pm').innerHTML = A.m.map(q => '<li><b>' + q[0] + '</b><span>' + q[1].replace(/(\d) (°C|µs|Gy|cm)/g, '$1\u00a0$2') + (q[2] ? ' <i>' + q[2] + '</i>' : '') + '</span></li>').join('');
-  E('plej').innerHTML = (A.lej || []).map(q => '<span><i style="background:' + q[1] + '"></i>' + q[0] + '</span>').join(''); E('plej').hidden = !A.lej; E('pnot').textContent = A.not || ''; E('pnot').hidden = !A.not; E('plive').innerHTML = ''; E('pg').hidden = !A.g; E('pic').scrollTop = 0;
-  E('pgeri').disabled = !i; E('pileri').textContent = son ? 'Sunumu bitir' : AD[i + 1].d ? 'Sonraki deney ›' : 'İleri ›';
-  E('pyol').querySelectorAll('button').forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('gecti', j < i); if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  let k = i; while (!AD[k].d) k--; const n = AD.filter((q, j) => q.d && j <= i).length, s = ST[A.s]; const son = i === AD.length - 1, q0b = A.p && sun.p;
+  E('pw').textContent = n + '. deney: ' + AD[k].d + ' · ' + s.yer + (q0b ? ' · Düzenek ' + sun.p + '/' + A.p.length : ''); E('pb').textContent = A.b.replace(/(\d) °/, '$1\u00a0°'); E('pm').className = A.n ? 'sira' : A.vur ? 'vur' : '';
+  const q0 = A.p && sun.p ? A.p[sun.p - 1] : null; if (q0) E('pb').textContent = q0.ad;
+  E('pm').innerHTML = (q0 ? q0.m : A.m).map(q => '<li><b>' + q[0] + '</b><span>' + q[1].replace(/(\d) (°C|µs|Gy|cm)/g, '$1\u00a0$2') + (q[2] ? ' <i>' + q[2] + '</i>' : '') + '</span></li>').join('');
+  E('plej').className = A.p ? 'parca' : ''; E('plej').innerHTML = A.p ? A.p.map((q, j) => '<span class="' + (j === sun.p - 1 ? 'on' : j < sun.p ? 'gecti' : '') + '">' + q.ad + '</span>').join('') : (A.lej || []).map(q => '<span><i style="background:' + q[1] + '"></i>' + q[0] + '</span>').join(''); E('plej').hidden = !A.lej && !A.p; E('pnot').textContent = A.not || ''; E('pnot').hidden = !A.not; E('plive').innerHTML = ''; E('plive').hidden = !A.live; E('pg').hidden = !A.g; E('pic').scrollTop = 0; sigdir();
+  E('pgeri').disabled = !i && !sun.p; E('pileri').textContent = A.p && sun.p < A.p.length ? (sun.p ? 'Sonraki parça ›' : 'Parçalar ›') : son ? 'Sunumu bitir' : AD[i + 1].d ? 'Sonraki deney ›' : 'İleri ›';
+  E('pyol').querySelectorAll('button').forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('gecti', j < i); if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); if (j === i) E('pyol').querySelectorAll('div').forEach(g => g.classList.toggle('on', g.contains(b))); });
 }
-const ileri = () => sun.i === AD.length - 1 ? sunumKapat() : adim(sun.i + 1), geri = () => { if (sun.i) adim(sun.i - 1); };
+const ileri = kap => { const A = AD[sun.i]; if (A.p && sun.p < A.p.length) parca(sun.p + 1); else if (sun.i < AD.length - 1) adim(sun.i + 1); else if (kap) sunumKapat(); }, geri = () => { if (sun.p) parca(sun.p - 1); else if (sun.i) adim(sun.i - 1, true); };
+const tekrar = () => { const k = sun.p; adim(sun.i); if (k && sun.a) parca(k); };
 const tamEkran = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => { }); };
 function tus(e) {
-  if (e.altKey || e.ctrlKey || e.metaKey) return; const k = e.key, btn = e.target.closest && e.target.closest('#pyol,#pbar button'), f = k === 'ArrowRight' || k === 'PageDown' || k === 'ArrowDown' || ((k === ' ' || k === 'Enter') && !btn) ? (e.repeat ? () => { } : () => sun.i < AD.length - 1 && adim(sun.i + 1)) : k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp' || k === 'Backspace' ? (e.repeat ? () => { } : geri) : k === 'r' || k === 'R' ? () => adim(sun.i) : k === 'f' || k === 'F' ? tamEkran : k === 'Escape' ? sunumKapat : null;
+  if (e.altKey || e.ctrlKey || e.metaKey) return; const k = e.key, btn = e.target.closest && e.target.closest('#pyol,#pbar button'), f = k === 'ArrowRight' || k === 'PageDown' || k === 'ArrowDown' || ((k === ' ' || k === 'Enter') && !btn) ? (e.repeat ? () => { } : () => ileri(false)) : k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp' || k === 'Backspace' ? (e.repeat ? () => { } : geri) : k === 'r' || k === 'R' ? tekrar : k === 'f' || k === 'F' ? tamEkran : k === 'Escape' ? sunumKapat : null;
   if (f) { e.preventDefault(); f(); }
 }
 function sunumKur(l) {
   AD = l; let g = null; l.forEach((A, i) => { if (A.d) { g = document.createElement('div'); const t = document.createElement('span'); t.textContent = A.d; g.append(t); E('pyol').append(g); } const b = document.createElement('button'); b.setAttribute('aria-label', A.b); b.title = A.b; b.onclick = () => { b.blur(); adim(i); }; g.append(b); });
-  const bas = (id, f) => { E(id).onclick = () => { E(id).blur(); f(); }; }; bas('pileri', ileri); bas('pgeri', geri); bas('ptekrar', () => adim(sun.i)); bas('ptam', tamEkran); bas('pcik', sunumKapat); bas('sunum', () => sunumAc(0)); bas('sunum2', () => { E('list').hidden = true; sunumAc(0); });
-  if (!document.documentElement.requestFullscreen) E('ptam').hidden = true; new ResizeObserver(() => { olcek(); if (sun && cur) fit(cur); }).observe(E('pg'));
+  const bas = (id, f) => { E(id).onclick = () => { E(id).blur(); f(); }; }; bas('pileri', () => ileri(true)); bas('pgeri', geri); bas('ptekrar', tekrar); bas('ptam', tamEkran); bas('pcik', sunumKapat); bas('sunum', () => sunumAc(0)); bas('sunum2', () => { E('list').hidden = true; sunumAc(0); });
+  if (!document.documentElement.requestFullscreen) E('ptam').hidden = true; new ResizeObserver(() => { olcek(); if (sun && cur) fit(cur); }).observe(E('pg')); new ResizeObserver(() => { if (sun) sigdir(); }).observe(E('ppan'));
 }
 const wait = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
 async function start() {
@@ -3358,7 +3382,7 @@ async function start() {
   swap(first); if (R) { light(first, first, 0); show([first], [first.i], 2); R.compile(scene, cam); } bar(1); await wait(); last = performance.now(); requestAnimationFrame(loop); E('load').classList.add('off'); if (sn >= 0) sunumAc(sn);
   const idle = window.requestIdleCallback || (f => setTimeout(f, 300)), more = () => { while (k < 11 && ord[k].ready) k++; if (k >= 11 || !R) return; if (move || planOn) { setTimeout(more, 600); return; } idle(() => { init(ord[k]); show([cur], [cur.i], 2); setTimeout(more, 700); }, { timeout: 2500 }); }; setTimeout(more, 1500);
 }
-return { def: (id, f) => { defs[id] = f; }, sunum: sunumKur, adim: i => sunumAc(i), get sun() { return sun; }, start, ST, go: (i, now) => go(i, now), plan: () => setPlan(true), dbg: { set adapt(v) { adapt = v; }, get R() { return R; }, scene, cam, world, get cur() { return cur; }, get move() { return move; }, get pr() { return pr; }, init, L } };
+return { def: (id, f) => { defs[id] = f; }, sunum: sunumKur, adim: i => sunumAc(i), parca: k => sun && parca(k), get sun() { return sun; }, start, ST, go: (i, now) => go(i, now), plan: () => setPlan(true), dbg: { set adapt(v) { adapt = v; }, get R() { return R; }, scene, cam, world, get cur() { return cur; }, get move() { return move; }, get pr() { return pr; }, init, L } };
 })();
 
 </script>
@@ -3690,9 +3714,9 @@ function drawAmp(g, w, h) {
   const W = w - pad.l - pad.r, H = h - pad.t - pad.b;
   g.clearRect(0, 0, w, h);
   if (!curve) return;
-  const T0 = -2, T1 = 30;
+  const yk = window.yakin, cu = yk ? { main: curve.main.filter(p => p.T >= 1 && p.T <= 7) } : curve, T0 = yk ? 1 : -2, T1 = yk ? 7 : 30;
   let lo = 0, hi = 0;
-  for (const c of [curve.main, curve.ref]) if (c) for (const p of c) { lo = Math.min(lo, p.a); hi = Math.max(hi, p.a); }
+  for (const c of [cu.main, cu.ref]) if (c) for (const p of c) { lo = Math.min(lo, p.a); hi = Math.max(hi, p.a); }
   for (const p of sweepPts) { lo = Math.min(lo, p.a); hi = Math.max(hi, p.a); }
   const span = Math.max(hi - lo, 1e-6); lo -= span * 0.08; hi += span * 0.08;
   const X = T => pad.l + (T - T0) / (T1 - T0) * W, Y = a => pad.t + (hi - a) / (hi - lo) * H;
@@ -3701,7 +3725,7 @@ function drawAmp(g, w, h) {
   g.fillStyle = 'rgba(90,168,255,.08)'; g.fillRect(X(T0), pad.t, X(tf) - X(T0), H);
   // ızgara ve eksenler
   g.strokeStyle = 'rgba(133,152,177,.16)'; g.lineWidth = 1; g.fillStyle = C.muted; g.font = '12.5px JetBrains Mono, monospace'; g.textAlign = 'center';
-  for (let T = 0; T <= 30; T += 5) { g.beginPath(); g.moveTo(X(T), pad.t); g.lineTo(X(T), pad.t + H); g.stroke(); g.fillText(T, X(T), pad.t + H + 16); }
+  for (let T = yk ? 1 : 0; T <= T1; T += yk ? 1 : 5) { g.beginPath(); g.moveTo(X(T), pad.t); g.lineTo(X(T), pad.t + H); g.stroke(); g.fillText(T, X(T), pad.t + H + 16); }
   g.fillText('su sıcaklığı (°C)', pad.l + W / 2, pad.t + H + 31);
   const yd = niceDiv(Math.max(Math.abs(hi), Math.abs(lo)), 3);
   g.textAlign = 'right';
@@ -3713,8 +3737,8 @@ function drawAmp(g, w, h) {
     g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.beginPath();
     c.forEach((p, i) => i ? g.lineTo(X(p.T), Y(p.a)) : g.moveTo(X(p.T), Y(p.a))); g.stroke(); g.setLineDash([]);
   };
-  if (curve.ref) line(curve.ref, 'rgba(179,195,214,.55)', [6, 5], 1.5);
-  line(curve.main, C.cyan, [], 2.4);
+  if (cu.ref) line(cu.ref, 'rgba(179,195,214,.55)', [6, 5], 1.5);
+  line(cu.main, C.cyan, [], 2.4);
   // β = 0 işareti
   const tmd = TA.tMaxDensity(P.S);
   g.font = '13px Inter, Arial, sans-serif'; g.textAlign = 'left';
@@ -3724,10 +3748,11 @@ function drawAmp(g, w, h) {
   }
   g.fillStyle = 'rgba(90,168,255,.8)';
   if (X(tf) - X(T0) > 40) { g.save(); g.translate(X(T0) + 14, pad.t + H - 8); g.rotate(-Math.PI / 2); g.fillText('donma', 0, 0); g.restore(); }
-  if (curve.ref) { g.fillStyle = C.soft; g.textAlign = 'right'; g.fillText(curve.refName, pad.l + W - 4, Y(curve.ref[curve.ref.length - 1].a) + (curve.ref[curve.ref.length - 1].a > curve.main[curve.main.length - 1].a ? -8 : 16)); }
+  if (cu.ref) { g.fillStyle = C.soft; g.textAlign = 'right'; g.fillText(cu.refName, pad.l + W - 4, Y(cu.ref[cu.ref.length - 1].a) + (cu.ref[cu.ref.length - 1].a > cu.main[cu.main.length - 1].a ? -8 : 16)); }
   // tarama noktaları
   g.fillStyle = C.amber;
   for (const p of sweepPts) { g.beginPath(); g.arc(X(p.T), Y(p.a), 3, 0, 7); g.fill(); }
+  if (yk) { const m = cu.main; for (let i = 1; i < m.length; i++) if (m[i - 1].a < 0 && m[i].a >= 0) { const z = m[i - 1].T + .5 * -m[i - 1].a / (m[i].a - m[i - 1].a); g.strokeStyle = C.amber; g.lineWidth = 2; g.beginPath(); g.moveTo(X(z), Y(0) - 22); g.lineTo(X(z), Y(0) + 22); g.stroke(); g.fillStyle = C.amber; g.textAlign = 'left'; g.font = '600 15px Inter, Arial, sans-serif'; g.strokeStyle = '#0E1524'; g.lineWidth = 5; const zt = 'sıfır: ' + fmt(z, 1) + ' °C'; g.strokeText(zt, X(z) + 8, Y(0) + 20); g.fillText(zt, X(z) + 8, Y(0) + 20); break; } }
   // şu anki nokta
   const a = TA.firstPeak(P).first;
   g.fillStyle = C.ink; g.strokeStyle = C.bg || '#0A0E17'; g.lineWidth = 2;
@@ -9667,7 +9692,7 @@ window.__sim = { get S3() { return S3; }, get R() { return R; }, get P() { retur
 });
 </script>
 <script>
-/* Sunum akışı: üç ana deney, her biri dört adım. Deney her adımda kendi denetimleriyle canlı çalıştırılır;
+/* Sunum akışı: üç ana deney, her biri sekiz adım; düzenek adımı parça parça ilerler (p listesi). Deney her adımda kendi denetimleriyle canlı çalıştırılır;
    burada yalnız hangi değerin ne zaman verileceği, kameranın yeri ve bilgi kutusunun metni yazılıdır. */
 LAB.sunum((() => {
   const num = t => parseFloat(String(t).replace('−', '-').replace(/[^\d,.-]/g, '').replace(',', '.'));
@@ -9681,92 +9706,173 @@ LAB.sunum((() => {
   /* --- çözelti --- */
   const cz = (a, o) => { a.get('cam', 'hucre'); a.put(Object.assign({ sol: 'KI', w: 20, t: 2, E: 3, nat: 'mol', sel: true, rate: 2000, mag: 60 }, o), true); if (a.txt('run') === 'Devam et') a.click('run'); };
 
+  const yak = a => { if (a.t - (a.m.fl || -99) > 8) { a.m.fl = a.t; a.click('fire'); } };
+
   return [
-  { d: 'Suda 4 °C testi', s: 0, b: 'Elektron atımının sesi 4 °C’de kaybolur mu?',
-    m: [['Olay', 'Kısa bir elektron atımı suyu bir anda çok az ısıtır. Isınan su genleşir ve bir basınç dalgası, yani ses oluşur.'],
-      ['Neden 4 °C?', 'Sesin büyüklüğü suyun ısıl genleşmesine bağlıdır. Su 4 °C’de en yoğundur; bu sıcaklıkta ısınınca genleşmez.'],
-      ['Soru', 'Su 4 °C’ye geldiğinde elektron atımının sesi de sıfıra iner mi?']],
+  /* ================= 1. deney ================= */
+  { d: 'Suda 4 °C testi', s: 0, b: 'Proje: suyun 4 °C’deki sesi',
+    m: [['Ne araştırıyoruz?', 'Elektron atımı suyu çok hızlı ısıtır ve bir ses dalgası oluşur. Bu sesin 4 °C’deki suda kaybolup kaybolmadığını ölçmek istiyoruz.'],
+      ['Neden önemli?', 'FLASH kanser tedavisinde doz çok kısa sürede verilir ve ölçmesi zordur. Dozu sesle ölçmek bir çözüm adayıdır. Bunun için sesin kaynağını iyi bilmek gerekir.'],
+      ['Soru', 'Protonla yapılan ölçümde ses 4 °C’de tam kaybolmadı. Elektronda ne olur?']],
     cam: [[-105, 172, 150], [8, 108, 14]], lab: ['Su kabı', 'Hidrofon', 'USB osiloskop'],
-    live: a => [['Su sıcaklığı', a.txt('oT')], ['Bir atımın ısıtması', a.val('Atım başına ısınma')], ['Basınç tepesi', a.val('İlk tepe (hidrofon)')]],
+    gir: a => su(a), kare: a => { atim(a, 9); } },
+  { s: 0, b: 'Arka plan: 4 °C neden özel?',
+    m: [['4 °C’nin üstünde', 'Isınan su genleşir. Hidrofona önce sıkışma gelir.'], ['4 °C’de', 'Su en yoğun hâlindedir. Isınınca hacmi değişmez, ses beklenmez.'], ['4 °C’nin altında', 'Isınan su büzülür. Dalga ters döner, önce seyrelme gelir.']],
+    vur: 1, cam: [[-30, 139, 42], [0, 119, 1]], lab: ['Hidrofon'], g: 'scope',
+    live: a => [['Su sıcaklığı', a.txt('oT')], ['Basınç tepesi', a.val('İlk tepe (hidrofon)')]],
+    gir: a => su(a), kare: a => { const k = Math.floor(a.t / 9) % 3; if (k !== a.m.k || a.t - a.m.son > 9) { a.m.k = k; a.m.son = a.t; a.put({ T: [15, 4, 0.5][k] }); a.click('fire'); } a.on(k); } },
+  { s: 0, b: 'Önceki çalışmalar',
+    m: [['Lazerle', 'Aynı ölçümde ses 3,9 °C’de kayboldu. Beklenen sonuç budur.', 'ölçüm'], ['Protonla', 'Ses 4,5 °C’de kayboldu. 4,0 °C’de küçük bir sinyal kaldı: 15 °C’deki sesin %5’i kadar.', 'ölçüm'],
+      ['Açık kalan', 'Bu artık sinyalin nedeni bilinmiyor. Lazer yük taşımaz, proton taşır. Elektronun yükü protonun tersidir, bu yüzden elektronla ölçmek açıklamaları ayırabilir.']],
+    not: 'Lazer ve proton ölçümü: Lahmann ve ark., 2015. İki değerin hatası da ±0,1 °C.',
+    cam: [[-52, 146, 62], [0, 117, 6]], lab: ['Su kabı', 'Hidrofon'],
+    gir: a => su(a, { T: 15 }), kare: a => { atim(a, 9); } },
+  { s: 0, b: 'Deney düzeneği', cam: [[-128, 192, 190], [34, 100, 20]], lab: ['Su kabı', 'Hidrofon', 'Termometre', 'USB osiloskop', 'Işın durdurucu'],
+    m: [['Genel düzen', 'Işın soldan gelir, su kabından geçer ve sağdaki durdurucuda biter. Kabın içindeki hidrofon sesi dinler. Aletler ışından uzakta durur.'], ['Nerede?', 'CERN’deki CLEAR hızlandırıcısı. Çalışma alanı yaklaşık 1 m × 1 m.']],
+    p: [
+      { ad: 'Işın borusu', kutu: [-40, 120, 0, 32, 13, 13], cam: [[-88, 144, 58], [-34, 118, 2]], m: [['Ne yapar?', 'CLEAR’ın elektron demetini su kabına getirir. Elektronlar onlarca nanosaniyelik atımlar hâlinde gelir.'], ['Neden gerekli?', 'Ses yalnız çok hızlı ısınmada oluşur. CLEAR ayrıca her atımın yükünü ve geliş anını bildirir.']] },
+      { ad: 'Su kabı', kutu: [0, 120.4, 0, 23, 19, 18.5], cam: [[-40, 144, 52], [0, 118, 0]], m: [['Ne yapar?', 'Işının geçtiği suyu tutar. Ölçüsü 20 × 15 × 15 cm’dir.'], ['Neden böyle?', 'İnce pencereler ışını engellemez. Yalıtım, suyun yavaş ve düzgün ısınmasını sağlar.']] },
+      { ad: 'Hidrofon', kutu: [0, 120.2, 5, 3, 5, 3], cam: [[17, 129, 30], [0, 120, 3]], m: [['Ne yapar?', 'Su altı mikrofonudur. Basınç değişimini elektrik sinyaline çevirir.'], ['Neden 5 cm uzakta?', 'Ses oraya yaklaşık 34 µs’de varır. Böylece atım anındaki elektrik gürültüsünden ayrılır.']] },
+      { ad: 'Yükselteç', kutu: [22, 92.2, 40, 11, 6, 8], cam: [[2, 112, 80], [20, 94, 40]], m: [['Ne yapar?', 'Hidrofondan gelen zayıf elektrik sinyalini büyütür.'], ['Neden gerekli?', 'Hidrofondaki basınç yalnız birkaç on paskaldır. Hava basıncı 100 000 paskaldır.', 'hesap']] },
+      { ad: 'USB osiloskop', kutu: [92, 90.3, 80, 34, 19, 15, -0.62], cam: [[52, 112, 136], [90, 91, 80]], m: [['Ne yapar?', 'Sinyali zamana karşı çizer ve kaydeder. Saniyede en az 5 milyon ölçüm alır.'], ['Neden uzakta?', 'Işın elektroniğe zarar verir. Bu yüzden kabloyla bağlanır.']] },
+      { ad: 'Termometreler ve Arduino', kutu: [-31, 92.3, 40, 17, 7, 21], cam: [[-44, 116, 84], [-22, 97, 32]], m: [['Ne yapar?', 'Sudaki iki prob sıcaklığı ölçer, Arduino sürekli kaydeder.'], ['Neden önemli?', 'Aradığımız kayma 0,5 °C kadardır. Termometreler önce buzlu suda ayarlanır, hedef 0,1 °C.']] },
+      { ad: 'Işın durdurucu', kutu: [125, 118, 0, 43, 51, 51], cam: [[34, 166, 128], [112, 108, 4]], m: [['Ne yapar?', 'Sudan geçen elektronları durdurur.'], ['Neden gerekli?', 'Işın deneyden sonra salonda ilerlememelidir.']] }],
     gir: a => su(a), kare: a => { atim(a, 9); } },
   { s: 0, b: 'Sesin oluşması ve ölçülmesi',
     n: 1, m: [['1', 'Elektron atımı su kabından geçer.'], ['2', 'Işının geçtiği ince çizgi ısınır ve genleşir.'], ['3', 'Basınç dalgası ışının çevresinde halka gibi yayılır.'],
       ['4', '5 cm uzaktaki hidrofon dalgayı yaklaşık 34 µs sonra algılar. Atım anındaki elektrik gürültüsü o sırada bitmiştir.']],
     cam: [[-34, 141, 46], [0, 119, 1]], lab: ['Hidrofon'], g: 'scope',
-    live: a => [['Atımdan sonra geçen süre', a.fmt(tau(a), 1) + ' µs']],
+    live: a => [['Atımdan sonra geçen süre', a.fmt(tau(a), 1) + ' µs'], ['Bir atımın ısıtması', a.val('Atım başına ısınma')]],
     gir: a => su(a), kare: a => { const t = tau(a); a.get('spd', t < 42 ? 5 : 50); if (a.t > .4 && (a.m.son === undefined || a.t - a.m.son > 14)) { a.m.son = a.t; a.click('fire'); } a.on(a.m.son === undefined || t <= 0 ? 0 : t < 2 ? 1 : t < 32 ? 2 : 3); } },
   { s: 0, b: 'Deney: ısınan suda ses ölçümü',
-    m: [['Yöntem', 'Kap 0,5 °C’den başlar ve kendiliğinden, yavaşça ısınır. Her atımda sıcaklık ve ses kaydedilir. Tesiste bu saatler sürer.'],
-      ['Grafik', 'Her sarı nokta bir sanal ölçümdür. Sinyal 4 °C’nin altında ters işaretlidir ve 4 °C’de sıfırdan geçer.', 'model']],
+    m: [['Yöntem', 'Su buzla soğutulur, sonra saatler içinde kendiliğinden ısınır. Bu sırada atımlar sürer.'],
+      ['Ölçülen veri', 'Her atımda iki sayı kaydedilir: suyun sıcaklığı ve ilk tepenin basıncı. Her sarı nokta bir sanal ölçümdür.', 'model']],
     cam: [[20, 134, 34], [0, 119, 3]], lab: ['Hidrofon'], g: 'amp',
     live: a => [['Su sıcaklığı', a.txt('oT')], ['Basınç tepesi', a.val('İlk tepe (hidrofon)')], a.m.bit ? ['Bulunan sıfır noktası', (a.txt('swInfo').match(/yaklaşık ([\d,]+ °C)/) || [, '–'])[1]] : null],
     gir: a => su(a, { T: 0.5 }),
     kare: a => { if (a.t > 1.2 && !a.m.bas) { a.m.bas = 1; a.click('sweep'); } else if (a.m.bas && !a.m.bit && !a.has('sweep', 'on')) { a.m.bit = a.t; } // tarama bitince 4 °C ve 20 °C sırayla gösterilir
       if (a.m.bit && atim(a, 9)) { a.m.k = !a.m.k; a.put({ T: a.m.k ? 4 : 20 }); } } },
-  { s: 0, b: 'Beklenen sonuç, yenilik ve riskler',
-    m: [['Tahmin', 'Saf suda ses 4 °C’de kaybolur. Tuzlu suda sıfır noktası 0 °C’nin altına kayar; aynı sıcaklıkta ses duyulur. Tuzlu su bu yüzden kontrol deneyidir.', 'model'],
-      ['Yeni olan', 'Protonlarla yapılan benzer deneyde 4 °C yakınında küçük bir sinyal kaldı ve nedeni kesinleşmedi. Elektronla bakmak bu soruyu sınar.'],
-      ['Risk', 'Ses kabın duvarlarından yansır. Bu yüzden yalnız ilk gelen dalga ölçülür.'], ['Maliyet', '100–400 €, en büyük kalem osiloskop.', 'tahmin']],
+  { s: 0, b: 'Grafik nasıl okunur?',
+    m: [['Sıfır 4,0 °C’de', 'Ölçebildiğimiz bir artık sinyal yok.'], ['Sıfır 4,5 °C’de', 'Protonla aynı. Etki yükün işaretine bağlı değil.'], ['Sıfır 3,5 °C’de', 'Protonun tersi. Etki yükün işaretine bağlı.']],
+    vur: 1, not: 'Çizginin sıfırı kestiği sıcaklığa bakılır. Artık sinyal, protonda ölçülen %5 kadar alınmıştır.',
+    cam: [[20, 134, 34], [0, 119, 3]], lab: ['Hidrofon'], g: 'amp',
+    live: a => [['4 °C’de kalan basınç', a.val('İlk tepe (hidrofon)')]],
+    gir: a => { const e = a.el('res'); for (const v of ['0.0357', '-0.0357']) if (![...e.options].some(o => o.value === v)) e.add(new Option((v < 0 ? '−' : '+') + '%5 (15 °C)', v)); a.win.yakin = true; su(a, { T: 4 }); }, cik: a => { a.win.yakin = false; }, kare: a => { const k = Math.floor(a.t / 9) % 3; if (k !== a.m.k) { a.m.k = k; a.put({ res: ['0', '-0.0357', '0.0357'][k] }); a.m.son = a.t + .5; a.m.at = 0; } if (!a.m.at && a.t > a.m.son) { a.m.at = 1; a.click('fire'); } a.on(k); } },
+  { s: 0, b: 'Yenilik, kontrol ve riskler',
+    m: [['Yeni olan', 'Taramamızda elektronla 4 °C çevresinde yapılmış böyle bir ölçüm bulamadık.'], ['Kontrol', 'Tuzlu suda sıfır noktası donma noktasının altına kayar. Aynı tarama tuzlu suda sesi hep göstermelidir.', 'model'],
+      ['En büyük risk', 'Atımlar suyu yerel olarak ısıtır ve sıfır noktası kaymış görünebilir. Önlem: seyrek atım ve suyu yavaşça karıştırmak.'], ['Maliyet', '100–400 €, en büyük kalem osiloskop.', 'tahmin']],
     cam: [[-52, 146, 62], [0, 117, 6]], lab: ['Su kabı', 'Hidrofon'],
     live: a => [['Işındaki su', num(a.txt('oS')) > 1 ? 'tuzlu, 4 °C' : 'saf, 4 °C'], ['Basınç tepesi', a.val('İlk tepe (hidrofon)')]],
     gir: a => su(a, { T: 4 }), kare: a => { if (atim(a, 9)) { a.m.k = !a.m.k; a.put({ S: a.m.k ? 0 : 29 }); } } },
 
-  { d: 'FLASH kimyası', s: 1, b: 'Aynı doz, çok farklı süre',
-    m: [['FLASH', 'Kanser tedavisi için araştırılan bir yöntem: aynı doz çok kısa sürede verilir. Hayvan deneylerinde sağlıklı doku daha az zarar gördü. Nedeni henüz bilinmiyor.'],
-      ['Süre', 'Normal ışınlamada 30 Gy yaklaşık 150 saniyede, FLASH’ta yaklaşık 50 nanosaniyede verilir.'],
-      ['Soru', 'Işınlanan suda hidrojen peroksit (H₂O₂) oluşur. FLASH bunu 1962’deki ölçümde artırdı (1,6 kat), 2022’dekinde azalttı (0,66 kat). Bu fark nereden geliyor?']],
+  /* ================= 2. deney ================= */
+  { d: 'FLASH kimyası', s: 1, b: 'Proje: FLASH’ta suyun kimyası',
+    m: [['Ne araştırıyoruz?', 'Işın suyu parçalar ve hidrojen peroksit (H₂O₂) oluşur. Aynı doz çok hızlı verilince bu miktar değişir. Kabın malzemesinin buna etkisini ölçmek istiyoruz.'],
+      ['Neden önemli?', 'FLASH, dozu çok kısa sürede veren bir tedavi yöntemidir. Hayvan deneylerinde sağlıklı doku daha az zarar gördü. Nedeni bilinmiyor; suyun kimyası incelenen açıklamalardan biridir.'],
+      ['Soru', 'Su ve ışın aynı kalıp yalnız kap değişirse sonuç da değişir mi?']],
     cam: [[-20, 13, 39], [-4, .8, 0]], lab: ['ışın çıkış', 'radyokromik', 'numune robotu'],
+    gir: a => fl(a, {}, 'vMac'), kare: yak },
+  { s: 1, b: 'Arka plan: aynı doz, iki hız',
+    m: [['Doz', 'Işının bir kilogram maddeye bıraktığı enerjidir. Birimi gray’dir (Gy). İki durumda da 30 Gy verilir.'], ['Normal doz hızı', '1500 küçük atım, yaklaşık 150 saniye.', 'hesap'], ['FLASH', 'Tek atım, yaklaşık 50 nanosaniye. Nanosaniye saniyenin milyarda biridir.', 'hesap']],
+    cam: [[-17, 9, 30], [-2, .5, 0]], lab: ['ışın çıkış', 'radyokromik'],
     live: a => [['Işınlama', a.m.f ? 'FLASH' : 'normal'], ['Verilen doz', (a.txt('clock').match(/([\d,]+) Gy/) || [, '0'])[1] + ' Gy'], ['Geçen süre', a.m.f ? (/verilen/.test(a.txt('clock')) ? '0,00000005 s' : '0 s') : a.m.n ? '150 s' : (a.txt('clock').match(/([\d,]+) s/) || [, '0'])[1] + ' s']],
     gir: a => fl(a, {}, 'vMac'),
     kare: a => { const t = a.t % 27, k = t < 1 ? 0 : t < 17 ? 1 : 2; if (k !== a.m.k) { a.m.k = k; if (k === 1) { a.m.f = 0; a.m.n = 0; a.click('fireC'); } if (k === 2) { a.m.f = 1; a.click('fire'); } } if (k === 1 && t > 13.5) a.m.n = 1; } },
-  { s: 1, b: 'Suyun içinde: radikaller ve H₂O₂',
+  { s: 1, b: 'Arka plan: radikaller ve H₂O₂',
     m: [['Olay', 'Işın su moleküllerini parçalar ve çok kısa ömürlü radikaller oluşur. İki •OH radikali birleşince H₂O₂ oluşur.'],
       ['Solda', 'Normal hızda elektronlar tek tek gelir. Bir iz söndükten sonra öteki gelir, radikalleri karşılaşmaz.'],
       ['Sağda', 'FLASH’ta çok sayıda elektron aynı anda gelir. Farklı izlerin radikalleri birbiriyle tepkimeye girer.']],
     lej: [['•OH', '#ff6a5a'], ['sulu elektron', '#4FD8E8'], ['H₂O₂', '#F2B544'], ['O₂•⁻', '#B79CFF']], lab: ['Normal doz', 'FLASH'], not: 'Küpün kenarı 200 nanometredir. Moleküller görünsün diye yaklaşık 10 kat büyük çizilir.',
     live: a => { const h = a.el('cmp').rows; return [['Süre', a.txt('clock').split('·')[0].replace('t =', '').trim()], ['Farklı izler arası tepkime', h.length > 1 ? 'normal ' + h[1].cells[1].textContent + ', FLASH ' + h[1].cells[2].textContent.replace(' …', '') : '–']]; },
     gir: a => { fl(a, {}, 'vMic'); }, kare: a => { const c = a.txt('clock'); if (/µs/.test(c) && num(c.split('µs')[0].split('=')[1]) >= 9.99) { a.m.b = a.m.b || a.t; if (a.t - a.m.b > 7) { a.m.b = 0; a.click('fire'); } } else a.m.b = 0; } },
-  { s: 1, b: 'Kabın sonuca etkisi',
-    m: [['Fikir', 'Plastikten suya organik madde geçebilir ve •OH radikalini yakalar. Buradaki miktarlar ölçüm değildir.', 'varsayım'],
-      ['Grafik', 'Oran 1’in altındaysa FLASH daha az H₂O₂ verir. Organik madde arttıkça oran 1’in altına iner.', 'model']],
+  { s: 1, b: 'Önceki çalışmalar çelişiyor',
+    m: [['1962', 'FLASH, normal hıza göre 1,6 kat H₂O₂ verdi. Kabın malzemesi yazılmamış.', 'ölçüm'], ['2022', 'Plastik tüpte FLASH daha az verdi: 0,66 kat.', 'ölçüm'],
+      ['Olası neden', '2025 tarihli bir derleme, farkın kaptan suya geçen organik maddeden gelebileceğini ve bunun denenmesi gerektiğini yazıyor.']],
+    not: 'Ölçümlerin su ve ışın koşulları birbirinden farklıdır. Kaynak: Hahn, 2025 derlemesi.',
+    cam: [[-15.5, 6.5, 17], [.8, -.6, -.2]], lab: ['Borosilikat', 'Kuvars', 'PP', 'PS'],
+    gir: a => fl(a, {}, 'vMac'), kare: a => { const k = Math.floor(a.t / 7) % 2; if (k !== a.m.k) { a.m.k = k; a.put({ kap: k ? 'pp' : 'cam' }); a.m.v = a.t + 1.6; } if (a.m.v && a.t > a.m.v) { a.m.v = 0; a.click('fire'); } } },
+  { s: 1, b: 'Deney düzeneği', cam: [[-32, 28, 72], [5, 3, 0]], lab: ['ışın çıkış', 'radyokromik', 'numune robotu', 'ışın durdurucu'],
+    m: [['Genel düzen', 'Işın soldan çıkar, sıradaki kaptan geçer, arkasındaki filme çarpar ve durdurucuda biter. Kapları robot değiştirir.'], ['Nerede?', 'CERN’deki CLEAR hızlandırıcısı. İki doz hızını da aynı makine verebilir.']],
+    p: [
+      { ad: 'Işın çıkış penceresi', kutu: [-18, 0, 0, 7, 9, 9], cam: [[-4, 9, 27], [-15, 0, 0]], m: [['Ne yapar?', 'Elektron demeti buradan havaya çıkar ve kaba ulaşır.'], ['Neden önemli?', 'Normal hız da FLASH da aynı pencereden gelir. Yalnız atımların sayısı ve yükü değişir.']] },
+      { ad: 'Yük monitörü', kutu: [-26, 1.3, 0, 5, 13, 10.5], cam: [[-12, 11, 28], [-24, 1, 0]], m: [['Ne yapar?', 'Her atımda geçen elektron miktarını ölçer.'], ['Neden gerekli?', 'İki hızda da aynı dozun verildiği buradan denetlenir. 30 Gy’lik FLASH atımı yaklaşık 20 nC ister.', 'hesap']] },
+      { ad: 'Dört kap', kutu: [0, .6, 2.4, 3.6, 9.5, 18], cam: [[-19, 8, 21], [0, 0, 2]], m: [['Ne var?', 'Cam, kuvars, polipropilen (PP) ve polistiren (PS). Hepsinde aynı ultra saf sudan 1–2 mL bulunur.'], ['Neden gerekli?', 'Deneyde değişen tek şey kaptır. Fark çıkarsa nedeni kap olabilir.']] },
+      { ad: 'Numune robotu', kutu: [0, 14.5, -2, 23, 19, 37], cam: [[-34, 27, 56], [0, 9, 0]], m: [['Ne yapar?', 'Kapları sırayla ışının önüne getirir.'], ['Neden gerekli?', 'Işın alanına günde yalnız birkaç kez girilebilir. Okul takımlarına açık olup olmadığı tesise sorulmalıdır.']] },
+      { ad: 'Radyokromik film', kutu: [7, 0, 0, 1.6, 8.6, 8.6], cam: [[27, 8, 17], [6, 0, 0]], m: [['Ne yapar?', 'Işın alınca koyulaşan bir filmdir. Verilen dozu ve dozun dağılımını gösterir.'], ['Neden gerekli?', 'Yük monitörü toplamı verir, film ışının kabın neresine geldiğini gösterir.']] },
+      { ad: 'Işın durdurucu', kutu: [41.6, -4, 0, 14, 18, 18], cam: [[16, 13, 42], [38, -4, 0]], m: [['Ne yapar?', 'Kaptan ve filmden geçen elektronları durdurur.'], ['Işınlamadan sonra', 'Kaplar alandan alınır. H₂O₂ miktarı salonda değil, renk veren bir ayıraç ve spektrofotometreyle ölçülür.']] }],
+    gir: a => fl(a, { kap: 'kuv' }, 'vMac'), kare: yak },
+  { s: 1, b: 'Deney: kabın sonuca etkisi',
+    m: [['Beklenti', 'Plastikten geçen organik madde •OH radikalini yakalar ve normal hızdaki H₂O₂’yi artırır. FLASH az etkilenir.', 'model'],
+      ['Grafik', 'Oran 1’in altındaysa FLASH daha az H₂O₂ verir. Organik madde miktarları varsayımdır.']],
     cam: [[-15.5, 6.5, 17], [.8, -.6, -.2]], lab: ['Borosilikat', 'Kuvars', 'PP', 'PS'], g: 'c2',
     live: a => [['Işındaki kap', { cam: 'cam', kuv: 'kuvars', ps: 'polistiren (PS)', pp: 'polipropilen (PP)' }[a.get('kap')]], ['FLASH / normal', oran(a)]],
     gir: a => fl(a, {}, 'vMac'), kare: a => { const k = Math.floor(a.t / 7), f = a.t % 7; if (k !== a.m.k) { a.m.k = k; a.m.v = 0; a.put({ kap: ['cam', 'kuv', 'ps', 'pp'][k % 4] }); } if (f > 1.6 && !a.m.v) { a.m.v = 1; a.click('fire'); } } },
-  { s: 1, b: 'Ölçüm planı, yenilik ve riskler',
-    m: [['Plan', 'Aynı su dört kapta, iki doz hızında ve iki oksijen koşulunda beşer kez ışınlanır: 80 ışınlama. H₂O₂, renk veren bir ayıraçla ölçülür.'],
-      ['Yeni olan', '2025 tarihli derleme, farkın kaptan gelebileceğini ve bunun denenmediğini yazıyor.'],
-      ['Risk', 'Fark küçük çıkabilir, bu yüzden beş tekrar yapılır. Fark çıkmazsa bu açıklama elenmiş olur; bu da bir sonuçtur.'], ['Maliyet', '150–400 €, en büyük kalem spektrofotometre.', 'tahmin']],
-    cam: [[27, 13, 24], [-1, 3, 0]], lab: ['numune robotu', 'radyokromik'], not: 'Ölçülen oranlar yapay veridir: model değerine %10 rastgele hata eklenmiştir.',
-    live: a => { const o = [...a.txt('t3').matchAll(/(\d+,\d+ ± \d+,\d+)/g)].map(x => x[1]); return [['Ölçülen oran, cam', o[0] || '–'], ['Ölçülen oran, PP', o[1] || '–']]; },
-    gir: a => fl(a, { kap: 'pp' }, 'vMac'), kare: a => { const k = Math.floor(a.t / 5); if (k !== a.m.k) { a.m.k = k; if (k) a.click('meas'); a.click('fire'); } } },
+  { s: 1, b: 'Ölçüm ve grafiğin okunması',
+    m: [['Ölçülen veri', 'H₂O₂ bir ayıraçla renk verir. Rengin soğurduğu ışıktan miktar bulunur. Toplam 80 ışınlama yapılır.'],
+      ['Grafik', 'Her nokta bir ışınlamadır. Normal hızda cam ve plastik ayrılır, FLASH’ta yakın kalırsa neden kap olabilir.', 'yapay veri']],
+    cam: [[27, 13, 24], [-1, 3, 0]], lab: ['numune robotu', 'radyokromik'], g: 'c3',
+    live: a => { const o = [...a.txt('t3').matchAll(/(\d+,\d+ ± \d+,\d+)/g)].map(x => x[1]); return [['FLASH / normal, cam', o[0] || '–'], ['FLASH / normal, PP', o[1] || '–']]; },
+    gir: a => fl(a, { kap: 'pp' }, 'vMac'), kare: a => { const k = Math.floor(a.t / 6); if (k !== a.m.k) { a.m.k = k; if (k) a.click('meas'); a.click('fire'); } } },
+  { s: 1, b: 'Yenilik, kontrol ve riskler',
+    m: [['Yeni olan', 'Kabı tek değişken yapmak. Taramamızda aynı suyu cam ve plastikte karşılaştıran bir FLASH ölçümü bulamadık.'], ['Kontrol', 'Cam kaba bilerek organik madde eklenir. Açıklama doğruysa cam da plastik gibi davranır.'],
+      ['Risk', 'Oluşan H₂O₂ çok azdır, birkaç mikromolar. Yöntem önce okulda denenir, her koşul beş kez yinelenir.'], ['Maliyet', '150–400 €, en büyük kalem spektrofotometre.', 'tahmin']],
+    cam: [[-20, 13, 39], [-4, .8, 0]], lab: ['numune robotu', 'radyokromik'],
+    gir: a => fl(a, {}, 'vMac'), kare: a => { const k = Math.floor(a.t / 7) % 4; if (k !== a.m.k) { a.m.k = k; a.put({ kap: ['cam', 'kuv', 'pp', 'ps'][k] }); a.m.v = a.t + 1.6; } if (a.m.v && a.t > a.m.v) { a.m.v = 0; a.click('fire'); } } },
 
-  { d: 'Çözelti bileşimi', s: 5, b: 'Elektronun sapması çözeltiyi anlatır mı?',
-    m: [['Olay', 'Elektron sıvıdan geçerken atom çekirdeklerinin yanında çok küçük açılarla sapar. Ağır atomlar daha çok saptırır.'],
-      ['Ölçüm', 'Hücrenin önündeki ve arkasındaki üçer silikon düzlem elektronun yolunu kaydeder. İki yol arasındaki açı sapmadır.'],
-      ['Soru', 'Yalnız bu açılara bakarak çözeltinin derişimi bulunabilir mi?']],
-    cam: [[-19, 149, 47], [1, 122, 0]], lab: ['Ön teleskop', 'Arka teleskop', 'Işındaki hücre'], not: 'Çizimde açılar 150 kat büyütülmüştür. Gerçek sapma yaklaşık 1 miliradyandır: 1 metre ötede 1 milimetre.',
-    live: a => [['Işındaki hücre', 'KI %20'], ['Elektron momentumu', a.txt('oE')]],
-    gir: a => { cz(a, { mag: 150 }); a.click('one'); a.m.son = 0; }, kare: a => { if (a.t - a.m.son > 4.5) { a.m.son = a.t; a.click('one'); } } },
-  { s: 5, b: 'Sapma açılarının dağılımı',
-    m: [['Dağılım', 'Tek elektronun açısı rastgeledir, binlercesi çan eğrisi oluşturur. Derişim artınca eğrinin genişliği θ₀ de artar.'],
-      ['Ağır atom', '%20 potasyum iyodür (KI) çözeltisinde iyot kütlenin %15’i, saçılmanın %42’sidir.', 'hesap']],
+  /* ================= 3. deney ================= */
+  { d: 'Çözelti bileşimi', s: 5, b: 'Proje: sapmadan çözelti bileşimi',
+    m: [['Ne araştırıyoruz?', 'Elektron sıvıdan geçerken yönü çok az değişir. Yalnız bu sapmayı ölçerek sudaki tuzun derişimini bulmak istiyoruz.'],
+      ['Neden önemli?', 'Maddeyi içine bakmadan tanımaya yarar. Yük konteynerlerinin taranması buna bir örnektir.'],
+      ['Soru', 'Derişim yalnız sapmadan bulunabilir mi? Kullanılan iki hesap yönteminden hangisi ölçüme uyar?']],
+    cam: [[-105, 195, 215], [92, 106, 0]], lab: ['Dipol mıknatıs', 'Işındaki hücre', 'Durdurucu'],
+    gir: a => cz(a) },
+  { s: 5, b: 'Arka plan: elektron neden sapar?',
+    m: [['Çekim', 'Çekirdek artı, elektron eksi yüklüdür. Elektron çekirdeğin yanından geçerken yönü biraz değişir.'],
+      ['Ağır atom', 'Çekirdeğin yükü arttıkça sapma büyür. İyot (53 proton), oksijenden (8 proton) çok daha güçlü saptırır.'],
+      ['Çok sayıda sapma', '2 cm suda on binden fazla küçük sapma olur. Geriye küçük bir toplam açı kalır.', 'hesap']],
+    cam: [[-19, 149, 47], [1, 122, 0]], lab: ['Arka teleskop', 'Işındaki hücre'], not: 'Çizimde açılar 150 kat büyütülmüştür. Gerçek sapma yaklaşık 1 miliradyandır: 1 metre ötede 1 milimetre.',
+    gir: a => { cz(a, { mag: 150 }); a.m.son = -2.4; }, kare: a => { if (a.t - a.m.son > 4.5) { a.m.son = a.t; a.click('one'); } } },
+  { s: 5, b: 'Önceki çalışmalar ve iki hesap',
+    m: [['Yapılanlar', 'Sapma, DESY’de ince dedektör parçalarında ve alüminyum levhalarda ölçüldü. Hepsi katıydı.', 'ölçüm'],
+      ['Highland formülü', 'Kısa ve pratiktir. Doğruluğu yaklaşık %11’dir.'], ['Molière kuramı', 'Her elementin katkısını ayrı toplar. Daha uzun ve ayrıntılıdır.'],
+      ['Aradaki fark', 'Seyreltik çözeltide aynıdırlar. %40 potasyum iyodürde (KI) yaklaşık %3,5 ayrılırlar.', 'hesap']],
+    cam: [[-52, 158, 92], [14, 117, -14]], lab: ['Işındaki hücre'],
+    gir: a => cz(a, { w: 40 }) },
+  { s: 5, b: 'Deney düzeneği', cam: [[118, 355, 585], [186, 92, 0]], lab: ['Işındaki hücre', 'Dipol mıknatıs', 'Enerji seçimi', 'Canlı veri'],
+    m: [['Genel düzen', 'Elektronlar soldan tek tek gelir. Teleskop yollarını hücreden önce ve sonra ölçer. Mıknatıs enerji kaybedenleri ayırır.'], ['Nerede?', 'Hamburg’daki DESY. Teleskop ve mıknatıs orada hazırdır. Takım hücreyi, kızağı ve çözeltileri yapar.']],
+    p: [
+      { ad: 'Tetik sintilatörü', kutu: [-36, 127, 0, 5, 27, 6], cam: [[-68, 152, 56], [-32, 126, 0]], m: [['Ne yapar?', 'Elektron geçince kısa bir ışık verir ve sisteme “kaydet” sinyali gönderir.'], ['Neden gerekli?', 'Elektronlar tek tek gelir. Hangi izin hangi elektrona ait olduğu böyle bilinir.']] },
+      { ad: 'Ön teleskop', kutu: [-11, 122.5, 0, 12.5, 22, 13], cam: [[-36, 142, 38], [-9, 121, 0]], m: [['Ne yapar?', 'Üç ince silikon düzlem, elektronun geçtiği noktayı yaklaşık 3 mikrometre hatayla kaydeder.'], ['Neden gerekli?', 'Bu üç noktadan geçen doğru, elektronun hücreye giriş yönüdür.']] },
+      { ad: 'Sıvı hücresi', kutu: [0, 120, 0, 3.6, 6.4, 6], cam: [[-7, 137, 23], [0, 119.5, 1]], m: [['Ne yapar?', 'Çözeltiyi ışının önünde tutar. Sıvı 2 cm kalınlıktadır, pencereler incedir.'], ['Neden 2 cm?', 'Kalın hücre daha çok saptırır, ama elektron daha çok enerji kaybeder ve ölçüm bozulur.']] },
+      { ad: 'Motorlu kızak', kutu: [0, 107.5, 2, 9, 15, 84], cam: [[-52, 176, 80], [2, 107, 8]], m: [['Ne yapar?', 'Hücreyi ışına sokar ve çıkarır.'], ['Neden gerekli?', 'Boş hücre, saf su ve çözeltiler aynı koşulda ölçülür. Gerçekte tek hücre boşaltılıp yeniden doldurulur.']] },
+      { ad: 'Arka teleskop', kutu: [11, 122.5, 0, 12.5, 22, 13], cam: [[37, 142, 38], [9, 121, 0]], m: [['Ne yapar?', 'Üç düzlem daha elektronun çıkış yönünü ölçer.'], ['Neden gerekli?', 'Giriş ve çıkış doğruları arasındaki açı, aradığımız sapmadır.']] },
+      { ad: 'Mıknatıs', kutu: [170, 120, 0, 116, 122, 216], cam: [[-30, 215, 275], [160, 106, 0]], m: [['Ne yapar?', 'Elektronların yolunu büker. Enerjisi azalan elektron daha çok bükülür.'], ['Neden gerekli?', 'Enerji kaybeden elektron sıvıda da fazla sapar ve sonucu büyütür. Bunlar ayrılır.']] },
+      { ad: 'Enerji seçimi algılayıcısı', kutu: [400, 126, 15.3, 7, 37, 13], cam: [[318, 168, 112], [398, 116, 12]], m: [['Ne yapar?', 'Mıknatıstan sonra elektronun geçtiği yeri görür. Enerjisinin %90’ından fazlasını koruyanlar sayılır.'], ['Dikkat', 'Hangi algılayıcının kullanılacağı DESY’ye önceden sorulmalıdır.']] }],
+    gir: a => cz(a) },
+  { s: 5, b: 'Ölçüm: sapma açılarının dağılımı',
+    m: [['Ölçülen veri', 'Her elektron için bir açı. Tek açı rastgeledir, binlercesi çan eğrisi oluşturur.'],
+      ['Grafik', 'Eğrinin genişliği θ₀ ile gösterilir. Çözelti derişikse eğri genişler. Kesik çizgi saf sudur.', 'model']],
     cam: [[-52, 158, 92], [14, 117, -14]], lab: ['Işındaki hücre', 'Canlı veri'], g: 'hist',
     live: a => [['Işındaki hücre', { su: 'saf su', KI: 'KI %' + a.get('w') }[a.get('sol')]], ['Genişlik θ₀', a.val('Ölçülen θ₀ (net)')]],
     gir: a => { a.m.k = 0; cz(a, { sol: 'su', rate: 2000 }); }, kare: a => { const k = Math.floor(a.t / 10); if (k !== a.m.k) { a.m.k = k; a.put([{ sol: 'su' }, { sol: 'KI', w: 20 }, { sol: 'KI', w: 40 }][k % 3]); } } },
   { s: 5, b: 'Deney: on hücrelik ölçüm',
-    m: [['Yöntem', 'Tuz, KI ve şeker çözeltileri sırayla ışına girer. Her genişlik saf suyunkine bölünür.'],
-      ['İki hesap', 'Highland (kesik çizgi) ve Molière (düz çizgi) %40 KI’de %3,5 kadar ayrılır. Ölçüm doğru olanı arar.'],
-      ['Noktalar', 'Molière hesabıyla üretilmiş yapay veridir.']],
+    m: [['Yöntem', 'Tuz (NaCl), KI ve şeker çözeltileri sırayla ışına girer. Her genişlik saf suyunkine bölünür.'],
+      ['Grafik', 'Noktalar düz çizgiye uyarsa Molière, kesik çizgiye uyarsa Highland doğrudur. Buradaki noktalar Molière ile üretilmiştir.', 'yapay veri']],
     cam: [[10, 160, 58], [2, 116, -2]], lab: ['Işındaki hücre'], g: 'ratio',
     live: a => [['Işındaki hücre', a.m.bit ? 'program bitti' : a.txt('swInfo').split(': ')[1] || '–'], ['Ölçülen oran (su = 1)', a.val('Ölçülen oran (su = 1)')]],
     gir: a => { cz(a); a.click('reset'); }, kare: a => { if (a.t > 1 && !a.m.bas) { a.m.bas = 1; a.click('sweep'); } else if (a.m.bas && !a.has('sweep', 'on')) a.m.bit = 1; } },
-  { s: 5, b: 'Gizli numune, yenilik ve riskler',
-    m: [['Kör test', 'Derişimi ekipten saklanan bir çözelti ışına konur. Değer yalnız saçılmadan bulunur, sonra zarf açılır.'],
-      ['Yeni olan', 'Benzer ölçümler katı levhalarla yapıldı. Taramamızda çözelti bileşimiyle yapılmış bir ölçüme rastlamadık.'],
-      ['Risk', 'Sıvıda enerji kaybeden elektronlar daha çok sapar ve genişliği büyütür. Önlem: ince hücre ve mıknatısla enerji seçimi.'], ['Maliyet', '100 €’dan az. Teleskop ve mıknatıs tesiste hazır.', 'tahmin']],
+  { s: 5, b: 'Kör test: gizli numune',
+    m: [['Yöntem', 'Takımdan biri derişimi yalnız kendisinin bildiği bir KI çözeltisi hazırlar ve değeri zarfa yazar.'], ['Ölçüm', 'Öbürleri derişimi yalnız sapmadan bulur. Sonuç açıklanınca zarf açılır.'],
+      ['Neden gerekli?', 'Böylece istediğimiz sonuca farkında olmadan kaymayız.']],
+    cam: [[-34, 150, 62], [4, 118, 0]], lab: ['Işındaki hücre'],
+    live: a => { const i = a.txt('info'), b = i.match(/bulunan derişim: (%[\d,]+ ± [\d,]+)/), z = i.match(/Zarftaki değer: (%[\d,]+)/); return [['Sapmadan bulunan', b ? b[1] : 'ölçülüyor'], ['Zarftaki değer', z ? z[1] : 'kapalı']]; },
+    gir: a => { cz(a, { rate: 2000 }); a.click('blind'); a.m.son = 0; a.m.z = 0; }, kare: a => { const t = a.t - a.m.son; if (t > 14 && !a.m.z) { a.m.z = 1; a.click('blind'); } if (t > 24) { a.m.z = 0; a.m.son = a.t; a.click('blind'); } } },
+  { s: 5, b: 'Yenilik ve riskler',
+    m: [['Yeni olan', 'Katı levha yerine çözelti kullanmak ve derişimi kör testle bulmak. Taramamızda böyle bir ölçüme rastlamadık.'],
+      ['Risk', 'Kabarcık, buharlaşma ya da kalınlık farkı sonucu bozar. Önlem: gazı alınmış su, kapalı ve hep aynı hücre.'],
+      ['Zayıf yanı', 'Molière’in daha iyi uyması bekleniyor. Büyük bir sürpriz yok, ama başarma ihtimali yüksek.'], ['Maliyet', '100 €’dan az. Pahalı aletler tesiste hazır.', 'tahmin']],
     cam: [[-105, 195, 215], [92, 106, 0]], lab: ['Dipol mıknatıs', 'Işındaki hücre', 'Durdurucu'],
-    live: a => { const i = a.txt('info'), b = i.match(/bulunan derişim: (%[\d,]+ ± [\d,]+)/), z = i.match(/Zarftaki değer: (%[\d,]+)/); return [['Saçılmadan bulunan', b ? b[1] : 'ölçülüyor'], ['Zarftaki değer', z ? z[1] : 'kapalı']]; },
-    gir: a => { cz(a, { rate: 2000 }); a.click('blind'); a.m.son = 0; a.m.z = 0; }, kare: a => { const t = a.t - a.m.son; if (t > 14 && !a.m.z) { a.m.z = 1; a.click('blind'); } if (t > 24) { a.m.z = 0; a.m.son = a.t; a.click('blind'); } } }
+    gir: a => cz(a) }
   ];
 })());
 
