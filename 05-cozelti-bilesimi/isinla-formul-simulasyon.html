@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Çözeltide elektron saçılması simülasyonu</title>
-<meta name="description" content="Elektronların tuz, iyodür ve şeker çözeltilerinde saçılmasını gösteren etkileşimli 3B laboratuvar simülasyonu. Kullanıcı çözünen maddeyi, derişimi, sıvı kalınlığını ve elektron momentumunu değiştirir; silikon teleskop düzlemleri, çözelti hücreleri ve dipol mıknatıs içinden geçen izleri, canlı açı histogramını ve derişim eğrisini izler, gizli numunenin derişimini bulur. Çoklu Coulomb saçılması, radyasyon uzunluğu, Molière, Highland, parçacık fiziği simülasyonu. Koyu bir hızlandırıcı salonu.">
+<title>Kemik erimesi deneyi: elektron saçılması simülasyonu</title>
+<meta name="description" content="Kemik erimesi deneyinin etkileşimli 3B laboratuvar simülasyonu. Kemik minerali yerine K2HPO4 çözeltisi, kemik iliği yerine su kullanılır; elektronların sapma açısından mineral miktarı bulunur. Sağlıklı, azalmış ve erimiş süngerimsi kemik modelleri, silikon teleskop düzlemleri, dipol mıknatıs, canlı açı histogramı, kalibrasyon eğrisi ve gizli hasta örneği vardır. Koyu bir hızlandırıcı salonu.">
 <style>
 
 @font-face {
@@ -148,13 +148,17 @@ footer{color:var(--muted);font-size:13.5px}
 .sh i{position:absolute;inset:0 auto 0 0;opacity:.55}
 .sh span{position:absolute;left:9px;top:3px;font:13.5px/20px 'Inter',Arial,sans-serif;color:var(--ink);text-shadow:0 1px 3px #0A0E17}
 input:disabled{opacity:.4}
+.kap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.kap button{display:block;width:100%;min-width:0;padding:7px 2px;font-size:13.5px;line-height:1.25;text-align:center}
+.kap small{display:block;font:12px 'JetBrains Mono',monospace;color:var(--muted);margin:0}
+.kap button.on{border-color:var(--amber)}
 </style>
 <meta name="robots" content="noindex, nofollow"><link rel="icon" href="../assets/favicon.svg"></head>
 <body>
 <header class="band"><div class="wrap">
 <p style="margin:0 0 14px"><a href="index.html" style="color:#4FD8E8">Fikir sayfasına dön</a></p>
-<h1>Çözeltide elektron saçılması simülasyonu</h1>
-<p>Elektronlar bir çözelti hücresinden geçerken çok küçük açılarla sapar. Hücrenin önündeki ve arkasındaki üçer silikon düzlem bu açıyı ölçer. Açı dağılımının genişliği çözeltinin derişimine ve atom türüne bağlıdır. Model, yayımlanmış yoğunluk ve radyasyon uzunluğu verilerine ve Molière saçılma kuramına dayanır.</p>
+<h1>Kemik erimesi deneyi: elektron saçılması simülasyonu</h1>
+<p>Kemik erimesinde kemikteki mineral azalır. Bu deneyde kemik minerali yerine potasyumlu bir tuz (K₂HPO₄), kemik iliği yerine su kullanılır. Elektronlar kaptan geçerken çok küçük açılarla sapar; mineral azaldıkça sapma küçülür. Öndeki ve arkadaki üçer silikon düzlem bu açıyı ölçer. Kaplarda gerçek kemik yoktur, sayılar Molière saçılma kuramıyla yapılan hesaptır.</p>
 </div></header>
 <main class="band" style="padding-top:0"><div class="wrap">
 <div class="top">
@@ -168,6 +172,7 @@ input:disabled{opacity:.4}
       <select id="cam" aria-label="Kamera">
         <option value="genel">Genel görünüm</option>
         <option value="hucre">Hücre ve teleskop</option>
+        <option value="kemik">Kemik modelleri</option>
         <option value="miknatis">Mıknatıs ve seçim</option>
         <option value="ust">Üstten</option>
       </select>
@@ -178,12 +183,14 @@ input:disabled{opacity:.4}
   <aside id="panel">
     <div class="two">
       <div><label for="sol">Çözünen madde</label>
-        <select id="sol"><option value="su">Saf su</option><option value="NaCl">Sofra tuzu (NaCl)</option><option value="KI" selected>Potasyum iyodür (KI)</option><option value="seker">Şeker (sakkaroz)</option></select></div>
+        <select id="sol"><option value="kemik" selected>Kemik minerali (K₂HPO₄)</option><option value="su">Saf su (ilik yerine)</option><option value="NaCl">Sofra tuzu (NaCl)</option><option value="KI">Potasyum iyodür (KI)</option><option value="seker">Şeker (sakkaroz)</option></select></div>
       <div><label for="nat">Doğanın uyduğu hesap</label>
         <select id="nat"><option value="mol" selected>Molière</option><option value="high">Highland</option></select></div>
     </div>
-    <div class="ctl"><label for="w">Derişim (kütle yüzdesi) <output id="oW"></output></label>
-      <input type="range" id="w" min="0" max="40" step="0.5" value="20"></div>
+    <div class="kap" role="group" aria-label="Hazır kaplar"><button id="k0">Su<small>0</small></button><button id="k1">Sağlıklı<small>150</small></button><button id="k2">Azalmış<small>100</small></button><button id="k3">Erime<small>60</small></button></div>
+    <div class="ctl"><label for="w"><span id="wl">Kemik minerali (K₂HPO₄)</span> <output id="oW"></output></label>
+      <input type="range" id="w" min="0" max="200" step="5" value="150">
+      <small>Omurga için sınırlar: 120 mg/cm³ üstü normal, 80 altı kemik erimesi.</small></div>
     <div class="ctl"><label for="t">Sıvı kalınlığı <output id="oT"></output></label>
       <input type="range" id="t" min="1" max="5" step="0.5" value="2">
       <small>Kalın hücre daha çok saçar, ama enerji kaybı da artar.</small></div>
@@ -196,17 +203,17 @@ input:disabled{opacity:.4}
       <div><label for="mag">Açı büyütme (çizim)</label>
         <select id="mag"><option value="1">1× (gerçek)</option><option value="20">20×</option><option value="60" selected>60×</option><option value="150">150×</option></select></div>
     </div>
-    <div class="row"><button id="blind">Gizli numune</button><button id="reset">Sayımı sıfırla</button></div>
+    <div class="row"><button id="blind">Gizli hasta örneği</button><button id="reset">Sayımı sıfırla</button></div>
     <p class="warn" id="info" aria-live="polite" style="margin:0"></p>
   </aside>
 </div>
 <div class="plots">
   <div class="card"><div class="head"><h3>Sapma açısı dağılımı</h3><span id="hInfo"></span></div>
     <canvas class="plot" id="hist" aria-label="Sapma açısı histogramı"></canvas></div>
-  <div class="card"><div class="head"><h3>Saçılma oranı ve derişim</h3><span id="rInfo"></span></div>
+  <div class="card"><div class="head"><h3>Mineral miktarı ve sapma oranı</h3><span id="rInfo"></span></div>
     <canvas class="plot" id="ratio" aria-label="Saf suya göre saçılma oranının derişimle değişimi"></canvas>
-    <div class="sweep"><button id="sweep">Ölçüm programını çalıştır</button>
-      <p id="swInfo">On hücre sırayla ışına girer (NaCl, KI ve şeker). Her birinde 60 000 iz toplanır, sonuç grafiğe eklenir.</p></div></div>
+    <div class="sweep"><button id="sweep">Kemik eğrisini ölç</button><button id="sweepG">Genel program</button>
+      <p id="swInfo">Kemik eğrisi: miktarı bilinen altı mineral kabı sırayla ışına girer. Genel program: NaCl, KI ve şekerle on hücre. Her hücrede 60 000 iz toplanır.</p></div></div>
 </div>
 <div class="card" style="margin-top:16px"><div class="head"><h3>Saçılmayı hangi element yapıyor?</h3><span>kütle payı ve 1/X₀ içindeki pay</span></div><div id="share"></div></div>
 <div class="vals" id="vals"></div>
@@ -216,6 +223,9 @@ input:disabled{opacity:.4}
 <div class="notes"><div><h3>Kullanılan fizik ve veri</h3><ul>
 <li><b>Çoklu saçılma.</b> Her elektronun açısı Molière dağılımından çekilir. Karışımda elementlerin katkısı ayrı ayrı toplanır (Lynch ve Dahl, 1991).<span class="tag">literatür</span></li>
 <li><b>Highland formülü.</b> θ₀ = (13,6 MeV / p)·√(x/X₀)·[1 + 0,038 ln(x/X₀)], X₀ karışım kuralıyla: 1/X₀ = Σ wᵢ/X₀ᵢ (Particle Data Group).<span class="tag">literatür</span></li>
+<li><b>Kemik sınırları.</b> Omurganın süngerimsi kemiğinde bilgisayarlı tomografiyle ölçülen mineral: 120 mg/cm³ üstü normal, 80–120 azalmış, 80 altı kemik erimesi. 150 mg/cm³ genç bir yetişkine, 60 mg/cm³ kemik erimesine karşılık gelir.<span class="tag">literatür</span></li>
+<li><b>Mineral yerine K₂HPO₄, ilik yerine su.</b> Tomografi cihazlarını kemiğe göre ayarlamak için kullanılan bir çözeltidir. Gerçek ilikte yağ da vardır; %10 yağ, elektronla bulunan minerali yaklaşık 16 mg/cm³ düşük gösterir.<span class="tag">literatür + hesap</span></li>
+<li><b>K₂HPO₄ yoğunluğu.</b> %5’e kadar 20 °C tablo değeri, üstü aynı eğimle uzatma. Gerçek deneyde tartılarak ölçülür.<span class="tag e">yaklaşık</span></li>
 <li><b>Yoğunluklar.</b> NaCl, KI ve sakkaroz çözeltileri için 20 °C tablo değerleri; ara derişimler doğrusal.<span class="tag">literatür</span></li>
 <li><b>Teleskop.</b> 5 cm aralıklı 3 + 3 düzlem, konum çözünürlüğü 3,24 µm, düzlem başına 50 µm silikon ve 50 µm Kapton. Açı, isabetlere uydurulan iki doğrudan yeniden kurulur. Boş hücre katkısı karesel çıkarılır.<span class="tag">literatür + model</span></li>
 <li><b>Genişlik.</b> Dağılımın merkezdeki %98’ine Gauss eğrisi uydurulur.<span class="tag">model</span></li>
@@ -226,7 +236,7 @@ input:disabled{opacity:.4}
 <li><b>Doğanın uyduğu hesap.</b> Benzetim veriyi seçilen kuramla üretir; noktaların o eğriye düşmesi kuramın kanıtı değildir. Grafik, deneyin iki hesabı ayırt etmeye yetip yetmediğini gösterir.<span class="tag e">varsayım</span></li>
 <li><b>Yok sayılanlar:</b> hizalama hataları, hücre kalınlığı farkları, sıcaklık, dedektör gürültüsü ve ikincil parçacıklar. Gerçek deneyde hata çubukları daha büyük olur.<span class="tag">yok sayıldı</span></li>
 </ul></div></div>
-<footer style="margin-top:18px">Teleskop, hücre ve aralıkları ölçeklidir. Elektronların hızı, açı büyütmesi, sıvı renkleri ve salon gösterim amaçlıdır; çözeltiler gerçekte renksizdir.</footer>
+<footer style="margin-top:18px">Teleskop, hücre ve aralıkları ölçeklidir. Kemik modelleri yaklaşık 40 kat büyütülmüş çizimlerdir, ışına girmez. Elektronların hızı, açı büyütmesi, sıvı renkleri ve salon gösterim amaçlıdır; çözeltiler gerçekte renksizdir.</footer>
 </div></section>
 
 <script>
@@ -1653,10 +1663,10 @@ input:disabled{opacity:.4}
 <script>
 /* Çoklu Coulomb saçılması modeli. Birimler: g/cm², MeV/c, mrad (dış arayüz), cm. */
 var MS = (function () {
-  var X0 = { H: 63.04, C: 42.70, O: 34.24, Na: 27.74, Cl: 19.28, K: 17.32, I: 8.48 };       // g/cm², PDG
-  var A = { H: 1.008, C: 12.011, O: 15.999, Na: 22.990, Cl: 35.45, K: 39.098, I: 126.904 };
-  var Z = { H: 1, C: 6, O: 8, Na: 11, Cl: 17, K: 19, I: 53 };
-  var F = { su: { H: 2, O: 1 }, NaCl: { Na: 1, Cl: 1 }, KI: { K: 1, I: 1 }, seker: { C: 12, H: 22, O: 11 } };
+  var X0 = { H: 63.04, C: 42.70, O: 34.24, Na: 27.74, Cl: 19.28, K: 17.32, I: 8.48, P: 21.21 };       // g/cm², PDG
+  var A = { H: 1.008, C: 12.011, O: 15.999, Na: 22.990, Cl: 35.45, K: 39.098, I: 126.904, P: 30.974 };
+  var Z = { H: 1, C: 6, O: 8, Na: 11, Cl: 17, K: 19, I: 53, P: 15 };
+  var F = { su: { H: 2, O: 1 }, NaCl: { Na: 1, Cl: 1 }, KI: { K: 1, I: 1 }, seker: { C: 12, H: 22, O: 11 }, kemik: { K: 2, H: 1, P: 1, O: 4 } };
   // Yoğunluk, 20 °C, g/cm³ (kütle kesri, yoğunluk); ara değerler doğrusal
   var RHO = {
     su: [[0, 0.9982], [1, 0.9982]],
@@ -1664,13 +1674,18 @@ var MS = (function () {
     KI: [[0, 0.9982], [0.05, 1.0360], [0.10, 1.0762], [0.20, 1.1659], [0.30, 1.2712], [0.40, 1.3959]],
     seker: [[0, 0.9982], [0.05, 1.0178], [0.10, 1.0381], [0.20, 1.0810], [0.30, 1.1270], [0.40, 1.1765], [0.50, 1.2295]]
   };
-  var WMAX = { su: 0, NaCl: 0.26, KI: 0.40, seker: 0.50 };
+  /* Kemik minerali yerine K2HPO4: miktar cm³ başına gram (c). Yoğunluk = 0,9982 + 0,8253·c; eğim, 20 °C tablosundaki
+     %1 (1,0068) ve %5 (1,0412) değerlerinden (çözünenin gramı başına 0,175 cm³ hacim), üstü bu eğimle uzatılır. */
+  var KB = 1 - 0.9982 * 0.175;
+  function wmg(mg) { return mg / 1000 / (0.9982 + KB * mg / 1000); }
+  function mgw(w) { return 1000 * w * 0.9982 / (1 - KB * w); }
+  var WMAX = { su: 0, NaCl: 0.26, KI: 0.40, seker: 0.50, kemik: wmg(250) };
   function interp(t, x) {
     if (x <= t[0][0]) return t[0][1];
     for (var i = 1; i < t.length; i++) if (x <= t[i][0]) { var a = t[i - 1], b = t[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); }
     return t[t.length - 1][1];
   }
-  function density(s, w) { return interp(RHO[s], w); }
+  function density(s, w) { if (s === 'kemik') return 0.9982 / (1 - KB * w); return interp(RHO[s], w); }
   function fractions(f) { var M = 0, o = {}, e; for (e in f) M += A[e] * f[e]; for (e in f) o[e] = A[e] * f[e] / M; return o; }
   function mix(s, w) {
     var o = {}, f = fractions(F.su), e;
@@ -1831,7 +1846,7 @@ var MS = (function () {
     var c = mix(s, w), g = density(s, w) * t, m = moliere(c, g, E);
     return { mol: lynchDahl(m) * 1000, high: highland(g / radLen(c), E) * 1000 };
   }
-  return { X0: X0, A: A, Z: Z, WMAX: WMAX, density: density, mix: mix, radLen: radLen, highland: highland, moliere: moliere, lynchDahl: lynchDahl, table: table, draw: draw,
+  return { wmg: wmg, mgw: mgw, X0: X0, A: A, Z: Z, WMAX: WMAX, density: density, mix: mix, radLen: radLen, highland: highland, moliere: moliere, lynchDahl: lynchDahl, table: table, draw: draw,
     prepare: prepare, shoot: shoot, rng: rng, gauss: gauss, hist: hist, fill: fill, fit: fit, kcorr: kcorr, theory: theory, PL: PL, NB: NB, BW: BW, CUT: 0.9 };
 })();
 if (typeof module !== 'undefined') module.exports = MS;
@@ -1841,8 +1856,12 @@ if (typeof module !== 'undefined') module.exports = MS;
 const $ = id => document.getElementById(id);
 const fmt = (x, d) => isFinite(x) ? x.toFixed(d).replace('.', ',').replace('-', '−') : '–';
 const C = { amber: '#F2B544', cyan: '#4FD8E8', ink: '#EEF3F8', soft: '#B3C3D6', muted: '#8598B1', line: '#27364F', green: '#9BE08A', bg: '#0A0E17' };
-const NAME = { su: 'Saf su', NaCl: 'NaCl', KI: 'KI', seker: 'Şeker' };
-const SCOL = { su: '#7fc4e8', NaCl: C.cyan, KI: C.amber, seker: C.green };
+const NAME = { su: 'Saf su', NaCl: 'NaCl', KI: 'KI', seker: 'Şeker', kemik: 'Kemik' };
+const SCOL = { su: '#7fc4e8', NaCl: C.cyan, KI: C.amber, seker: C.green, kemik: '#e9dfc8' };
+/* kemik kapları: mg/cm³ K2HPO4. Sınırlar omurga için yayımlanmış BT ölçütleri: 120 üstü normal, 80 altı kemik erimesi */
+const RED = '#FF7A6B', KEMIK = [{ mg: 150, ad: 'Sağlıklı kemik', kisa: 'Sağlıklı', col: C.green }, { mg: 100, ad: 'Azalmış kemik', kisa: 'Azalmış', col: C.amber }, { mg: 60, ad: 'Kemik erimesi', kisa: 'Erime', col: RED }];
+const sinif = mg => mg < 80 ? 0 : mg <= 120 ? 1 : 2, SINIF = ['kemik erimesi', 'azalmış kemik', 'normal'], SINC = [RED, C.amber, C.green];
+const mgOf = c => Math.round(MS.mgw(c.w)), kabOf = c => c.s === 'kemik' ? KEMIK.find(k => k.mg === mgOf(c)) : null, colOf = c => c.s === 'kemik' ? SINC[sinif(mgOf(c))] : SCOL[c.s];
 let seedN = 20270312;
 const rand = MS.rng(seedN);
 
@@ -1852,7 +1871,7 @@ let ref = null;           // {key, S, H, ES, EH, w, ew}
 const REFN = 100000;
 function readCfg() {
   const s = $('sol').value;
-  return { s, w: s === 'su' ? 0 : +$('w').value / 100, t: +$('t').value, E: +$('E').value * 1000, nature: $('nat').value, sel: $('sel').checked };
+  return { s, w: s === 'su' ? 0 : s === 'kemik' ? MS.wmg(+$('w').value) : +$('w').value / 100, t: +$('t').value, E: +$('E').value * 1000, nature: $('nat').value, sel: $('sel').checked };
 }
 const refKey = c => [c.t, c.E, c.nature, c.sel].join('|');
 function startRef() {
@@ -1869,11 +1888,11 @@ function refStep() {
 }
 const corr = (P, sel) => sel ? MS.kcorr(P.x, P.cfg.E) : 1;
 function finishRef() { ref.ew = MS.fit(ref.EH); ref.w = Math.sqrt(MS.fit(ref.H) ** 2 - ref.ew ** 2) / corr(ref.S, cfg.sel); }
-/* ölçülen genişlik, oran ve istatistik hata */
+/* ölçülen genişlik, oran ve istatistik hata; 1,38 katsayısı 100 000 izlik 160 tekrarın dağılımından */
 function measure() {
   const raw = MS.fit(H); if (!isFinite(raw) || !ref || !isFinite(ref.w)) return null;
   const net = Math.sqrt(Math.max(raw * raw - ref.ew * ref.ew, 0)) / corr(S, cfg.sel), r = net / ref.w;
-  const e1 = 1.1 * raw * raw / (net * net) / Math.sqrt(4 * H.n), e2 = 1.1 / Math.sqrt(4 * ref.H.n);
+  const e1 = 1.38 * raw * raw / (net * net) / Math.sqrt(4 * H.n), e2 = 1.38 / Math.sqrt(4 * ref.H.n);
   return { raw, net, r, er: r * Math.hypot(e1, e2) };
 }
 const ratioTh = (s, w) => { const a = MS.theory(s, w, cfg.t, cfg.E), b = MS.theory('su', 0, cfg.t, cfg.E); return { mol: a.mol / b.mol, high: a.high / b.high }; };
@@ -1926,17 +1945,36 @@ function drawHist(g, w, h, compact) {
     for (let i = 0; i <= 120; i++) { const a = -half + i * 2 * half / 120, y = Y(A0 * Math.exp(-a * a / 2 / raw / raw)); i ? g.lineTo(X(a), y) : g.moveTo(X(a), y); } g.stroke();
     if (!compact) { const y = Y(A0 * 0.6065); g.strokeStyle = C.cyan; g.beginPath(); g.moveTo(X(-raw), y); g.lineTo(X(raw), y); g.stroke(); g.fillStyle = C.cyan; g.textAlign = 'left'; g.font = '13px Inter, Arial, sans-serif'; g.fillText('±' + fmt(raw, 3) + ' mrad', X(raw) + 7, y + 4); }
   }
-  if (compact) { g.fillStyle = C.ink; g.textAlign = 'left'; g.font = '600 22px JetBrains Mono, monospace'; g.fillText((blind ? 'Gizli numune' : solName()) + '  ' + H.n.toLocaleString('tr-TR') + ' iz', 16, 29); return; }
+  if (compact) { g.fillStyle = C.ink; g.textAlign = 'left'; g.font = '600 22px JetBrains Mono, monospace'; g.fillText((blind ? gizliAd() : solName()) + '  ' + H.n.toLocaleString('tr-TR') + ' iz', 16, 29); return; }
   g.fillStyle = C.muted; g.textAlign = 'center'; g.font = '12.5px JetBrains Mono, monospace'; g.fillText('sapma açısı (mrad)', pad.l + W / 2, pad.t + HH + 31);
   g.save(); g.translate(14, pad.t + HH / 2); g.rotate(-Math.PI / 2); g.fillText('sayım', 0, 0); g.restore();
   g.textAlign = 'left'; g.font = '13px Inter, Arial, sans-serif'; let ly = pad.t + 14;
-  for (const [c, t] of [[C.amber, 'ölçülen açılar'], [C.ink, 'Gauss uydurması'], [C.soft, 'saf su (aynı sayıda iz)']]) { if (c === C.soft && cfg.s === 'su') continue; g.fillStyle = c; g.fillRect(pad.l + 8, ly - 5, 14, 3); g.fillText(t, pad.l + 28, ly); ly += 19; }
+  for (const [c, t] of [[C.amber, 'ölçülen açılar'], [C.ink, 'Gauss uydurması'], [C.soft, 'saf su']]) { if (c === C.soft && cfg.s === 'su') continue; g.fillStyle = c; g.fillRect(pad.l + 8, ly - 5, 14, 3); g.fillText(t, pad.l + 28, ly); ly += 19; }
 }
 let curve = null;
 function buildCurve() {
   curve = {}; for (const s of ['NaCl', 'KI', 'seker']) { curve[s] = []; const m = MS.WMAX[s]; for (let i = 0; i <= 20; i++) { const w = m * i / 20, r = ratioTh(s, w); curve[s].push({ w: w * 100, m: r.mol, h: r.high }); } }
 }
+/* kemik eğrisi: yatay eksen mineral miktarı, renkli kuşaklar tanı sınırları */
+const kemikMi = () => points.length ? points[0].s === 'kemik' : cfg.s === 'kemik' || cfg.s === 'su';
+let curveK = null;
+function drawKemik(g, w, h) {
+  if (!curveK || curveK.key !== cfg.t + '|' + cfg.E) { curveK = { key: cfg.t + '|' + cfg.E, p: [] }; for (let c = 0; c <= 200; c += 10) curveK.p.push([c, ratioTh('kemik', MS.wmg(c)).mol]); }
+  const pad = { l: 46, r: 14, t: 26, b: 36 }, W = w - pad.l - pad.r, HH = h - pad.t - pad.b, lo = 0.99, hi = 1.18, X = c => pad.l + c / 210 * W, Y = r => pad.t + (hi - r) / (hi - lo) * HH;
+  g.clearRect(0, 0, w, h); g.textAlign = 'center';
+  [[0, 80, 'kemik erimesi'], [80, 120, 'azalmış'], [120, 210, 'normal']].forEach(([a, b, t], i) => { g.globalAlpha = .15; g.fillStyle = SINC[i]; g.fillRect(X(a), pad.t, X(b) - X(a), HH); g.globalAlpha = 1; g.font = '600 12.5px Inter, Arial, sans-serif'; g.fillText(t, (X(a) + X(b)) / 2, pad.t - 8); });
+  g.strokeStyle = 'rgba(133,152,177,.16)'; g.lineWidth = 1; g.fillStyle = C.muted; g.font = '12.5px JetBrains Mono, monospace';
+  for (let c = 0; c <= 200; c += 40) { g.beginPath(); g.moveTo(X(c), pad.t); g.lineTo(X(c), pad.t + HH); g.stroke(); g.fillText(c, X(c), pad.t + HH + 16); } g.fillText('mineral (mg/cm³)', pad.l + W / 2, pad.t + HH + 31);
+  g.textAlign = 'right'; for (let r = 1; r <= 1.16; r += 0.05) { g.beginPath(); g.moveTo(pad.l, Y(r)); g.lineTo(pad.l + W, Y(r)); g.stroke(); g.fillText(fmt(r, 2), pad.l - 6, Y(r) + 4); }
+  g.strokeStyle = C.soft; g.lineWidth = 2.2; g.beginPath(); curveK.p.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.stroke();
+  const pt = (c, r, er, col, big) => { const e = er / (hi - lo) * HH; g.strokeStyle = C.ink; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(c), Y(r) - e); g.lineTo(X(c), Y(r) + e); g.stroke(); g.fillStyle = col; g.beginPath(); g.arc(X(c), Y(r), big ? 6 : 4.5, 0, 7); g.fill(); g.strokeStyle = C.bg; g.stroke(); };
+  for (const p of points) pt(MS.mgw(p.w), p.r, p.er, SINC[sinif(Math.round(MS.mgw(p.w)))]);
+  const m = measure(); if (!m || H.n < 1000) return;
+  if (blind) { const c = MS.mgw(invert('kemik', m.r, cfg.nature)); g.strokeStyle = C.ink; g.lineWidth = 1.6; g.setLineDash([6, 5]); g.beginPath(); g.moveTo(pad.l, Y(m.r)); g.lineTo(X(c), Y(m.r)); g.lineTo(X(c), Y(lo)); g.stroke(); g.setLineDash([]); pt(c, m.r, m.er, '#c9a7ff', true); }
+  else pt(cfg.s === 'su' ? 0 : MS.mgw(cfg.w), m.r, m.er, C.ink, true);
+}
 function drawRatio(g, w, h) {
+  if (kemikMi()) { drawKemik(g, w, h); return; }
   if (!curve) buildCurve();
   const pad = { l: 46, r: 14, t: 14, b: 36 }, W = w - pad.l - pad.r, HH = h - pad.t - pad.b, lo = 0.95, hi = 1.95;
   g.clearRect(0, 0, w, h);
@@ -1967,14 +2005,17 @@ function redraw() {
 }
 
 /* ---------- arayüz ---------- */
-const solName = () => cfg.s === 'su' ? 'Saf su' : NAME[cfg.s] + ' %' + fmt(cfg.w * 100, cfg.w * 100 % 1 ? 1 : 0);
+const gizliAd = () => blind.s === 'kemik' ? 'Gizli hasta örneği' : 'Gizli numune';
+const solName = () => cfg.s === 'su' ? 'Saf su' : cfg.s === 'kemik' ? (kabOf(cfg) ? kabOf(cfg).ad + ', ' : 'Kemik, ') + mgOf(cfg) + ' mg/cm³' : NAME[cfg.s] + ' %' + fmt(cfg.w * 100, cfg.w * 100 % 1 ? 1 : 0);
 function updateUI() {
   const hid = blind && !blind.open;
-  $('oW').textContent = hid ? '?' : '%' + fmt(cfg.w * 100, 1); $('oT').textContent = fmt(cfg.t, 1) + ' cm'; $('oE').textContent = fmt(cfg.E / 1000, 1) + ' GeV/c';
+  const kem = cfg.s === 'kemik' || cfg.s === 'su'; $('wl').textContent = kem ? 'Kemik minerali (K₂HPO₄)' : 'Derişim (kütle yüzdesi)';
+  $('oW').textContent = hid ? '?' : kem ? (cfg.s === 'su' ? 0 : mgOf(cfg)) + ' mg/cm³' : '%' + fmt(cfg.w * 100, 1);
+  for (const [id, mg] of [['k0', 0], ['k1', 150], ['k2', 100], ['k3', 60]]) $(id).classList.toggle('on', !hid && (mg ? cfg.s === 'kemik' && mgOf(cfg) === mg : cfg.s === 'su')); $('oT').textContent = fmt(cfg.t, 1) + ' cm'; $('oE').textContent = fmt(cfg.E / 1000, 1) + ' GeV/c';
   $('w').disabled = cfg.s === 'su' || !!hid;
   const c = S.comp, el = Object.keys(c).filter(e => c[e] > 0).sort((a, b) => MS.Z[a] - MS.Z[b]);
   $('share').innerHTML = hid ? '<p style="color:var(--soft);margin:0">Gizli numunenin bileşimi zarf açılınca gösterilir.</p>' : el.map(e => {
-    const m = c[e] * 100, s = c[e] / MS.X0[e] * S.X0 * 100, col = e === 'I' || e === 'Cl' || e === 'K' || e === 'Na' ? 'var(--amber)' : 'var(--cyan)';
+    const m = c[e] * 100, s = c[e] / MS.X0[e] * S.X0 * 100, col = e === 'I' || e === 'Cl' || e === 'K' || e === 'Na' || e === 'P' ? 'var(--amber)' : 'var(--cyan)';
     return '<div class="sh"><b>' + e + '</b><div><i style="width:' + m.toFixed(1) + '%;background:var(--muted)"></i><span>%' + fmt(m, 1) + ' kütle</span></div><div><i style="width:' + s.toFixed(1) + '%;background:' + col + '"></i><span>%' + fmt(s, 1) + ' saçılma</span></div></div>';
   }).join('');
   live();
@@ -1982,6 +2023,7 @@ function updateUI() {
 function live() {
   const hid = blind && !blind.open, m = measure(), th = MS.theory(cfg.s, cfg.w, cfg.t, cfg.E), rt = ratioTh(cfg.s, cfg.w);
   const v = [
+    cfg.s === 'kemik' ? ['Kemik minerali (K₂HPO₄)', hid ? '?' : mgOf(cfg) + ' mg/cm³'] : null,
     ['Yoğunluk (20 °C)', hid ? '?' : fmt(S.rho, 3) + ' g/cm³'], ['Radyasyon uzunluğu X₀', hid ? '?' : fmt(S.X0, 1) + ' g/cm²'], ['Kalınlık x/X₀', hid ? '?' : fmt(S.x, 3)],
     ['Ortalama saçılma sayısı', hid ? '?' : Math.round(S.omega).toLocaleString('tr-TR')],
     ['θ₀, Molière hesabı', hid ? '?' : fmt(th.mol, 3) + ' mrad'], ['θ₀, Highland hesabı', hid ? '?' : fmt(th.high, 3) + ' mrad'],
@@ -1989,12 +2031,18 @@ function live() {
     ['Beklenen oran (Molière / Highland)', hid ? '?' : fmt(rt.mol, 3) + ' / ' + fmt(rt.high, 3)],
     ['Boş hücre katkısı', ref && isFinite(ref.ew) ? fmt(ref.ew, 3) + ' mrad' : '–'], ['Toplanan iz', H.n.toLocaleString('tr-TR')],
     ['Seçilen elektron oranı', H.all ? '%' + fmt(H.n / H.all * 100, 0) : '–']];
-  $('vals').innerHTML = v.map(x => '<div><div class="k">' + x[0] + '</div><div class="v' + (x[2] ? ' hi' : '') + '">' + x[1] + '</div></div>').join('');
+  $('vals').innerHTML = v.filter(Boolean).map(x => '<div><div class="k">' + x[0] + '</div><div class="v' + (x[2] ? ' hi' : '') + '">' + x[1] + '</div></div>').join('');
   $('hud').innerHTML = [['hücre', hid ? '?' : solName()], ['p', fmt(cfg.E / 1000, 1) + ' GeV/c'], ['kalınlık', fmt(cfg.t, 1) + ' cm'], ['θ₀', m ? fmt(m.net, 2) + ' mrad' : '…']].map(x => '<div class="chip">' + x[0] + ' <b>' + x[1] + '</b></div>').join('');
   $('clock').innerHTML = '<b>' + H.n.toLocaleString('tr-TR') + '</b> iz';
   $('hInfo').textContent = 'merkez %98 uydurması'; $('rInfo').textContent = m ? 'şu an: ' + fmt(m.r, 3) : '';
   if (blind) {
-    if (!m || H.n < 3000) $('info').textContent = 'Gizli numune ışında (' + NAME[cfg.s] + ' çözeltisi). İz toplanıyor.';
+    if (blind.s === 'kemik') {
+      if (!m || H.n < 3000) $('info').textContent = 'Gizli hasta örneği ışında. İz toplanıyor.';
+      else {
+        const a = MS.mgw(invert('kemik', m.r, cfg.nature)), d = Math.max(1, Math.abs(MS.mgw(invert('kemik', m.r + m.er, cfg.nature)) - a)), k = sinif(a - d) === sinif(a + d) ? SINIF[sinif(a)] + ' aralığında' : 'iki aralığın sınırında';
+        $('info').textContent = 'Sapmadan bulunan mineral: ' + fmt(a, 0) + ' ± ' + fmt(d, 0) + ' mg/cm³, ' + k + (blind.open ? '. Zarftaki değer: ' + mgOf(blind) + ' mg/cm³.' : '. İz arttıkça hata küçülür.');
+      }
+    } else if (!m || H.n < 3000) $('info').textContent = 'Gizli numune ışında (' + NAME[cfg.s] + ' çözeltisi). İz toplanıyor.';
     else {
       const a = invert(cfg.s, m.r, cfg.nature) * 100, d = Math.abs(invert(cfg.s, m.r + m.er, cfg.nature) * 100 - a);
       $('info').textContent = 'Saçılmadan bulunan derişim: %' + fmt(a, 1) + ' ± ' + fmt(d, 1) + (blind.open ? '. Zarftaki değer: %' + fmt(blind.w * 100, 1) + '.' : '. İz arttıkça hata küçülür.');
@@ -2004,32 +2052,43 @@ function live() {
 }
 
 /* ---------- denetimler ---------- */
-function leaveBlind() { if (blind) { blind = null; $('blind').textContent = 'Gizli numune'; $('blind').classList.remove('on'); } }
-function stopSweep(msg) { if (!sweep) return; sweep = null; $('sweep').textContent = 'Ölçüm programını çalıştır'; $('sweep').classList.remove('on'); if (msg) $('swInfo').textContent = msg; }
+function leaveBlind() { if (blind) { blind = null; $('blind').textContent = 'Gizli hasta örneği'; $('blind').classList.remove('on'); } }
+function stopSweep(msg) { if (!sweep) return; sweep = null; $('sweep').textContent = 'Kemik eğrisini ölç'; $('sweepG').textContent = 'Genel program'; $('sweep').classList.remove('on'); $('sweepG').classList.remove('on'); if (msg) $('swInfo').textContent = msg; }
 let pend = 0; const schedule = () => { if (!pend) pend = requestAnimationFrame(() => { pend = 0; apply(); }); };
-function setW() { const s = $('sol').value, m = Math.round((MS.WMAX[s] || 0.4) * 100); $('w').max = m; if (+$('w').value > m) $('w').value = m; }
-$('sol').addEventListener('change', () => { leaveBlind(); stopSweep('Program durduruldu.'); setW(); schedule(); });
+function setW() { const s = $('sol').value, k = s === 'kemik' || s === 'su', m = k ? 200 : Math.round((MS.WMAX[s] || 0.4) * 100); $('w').max = m; $('w').step = k ? 5 : 0.5; if (+$('w').value > m) $('w').value = m; }
+let sonS = $('sol').value;
+const solDegisti = () => { const s = $('sol').value; if (s !== sonS) { if (s === 'kemik' && sonS !== 'su') $('w').value = 150; else if (s !== 'su' && s !== 'kemik' && (sonS === 'su' || sonS === 'kemik')) { setW(); $('w').value = 20; } sonS = s; } setW(); };
+$('sol').addEventListener('change', () => { leaveBlind(); stopSweep('Program durduruldu.'); solDegisti(); schedule(); });
+for (const [id, mg] of [['k0', 0], ['k1', 150], ['k2', 100], ['k3', 60]]) $(id).addEventListener('click', () => { leaveBlind(); stopSweep('Program durduruldu.'); $('sol').value = mg ? 'kemik' : 'su'; solDegisti(); if (mg) $('w').value = mg; schedule(); });
 $('w').addEventListener('input', () => { leaveBlind(); stopSweep('Program durduruldu.'); schedule(); });
 ['t', 'E'].forEach(i => $(i).addEventListener('input', () => { stopSweep('Program durduruldu.'); schedule(); }));
 ['nat', 'sel'].forEach(i => $(i).addEventListener('change', () => { stopSweep('Program durduruldu.'); schedule(); }));
-$('reset').addEventListener('click', () => { points = []; stopSweep('On hücre sırayla ışına girer (NaCl, KI ve şeker). Her birinde 60 000 iz toplanır, sonuç grafiğe eklenir.'); apply(); });
+$('reset').addEventListener('click', () => { points = []; stopSweep(SWT); apply(); });
 $('run').addEventListener('click', () => { running = !running; $('run').textContent = running ? 'Duraklat' : 'Devam et'; });
 $('one').addEventListener('click', () => { running = false; $('run').textContent = 'Devam et'; if (scene3) scene3.single(); });
 $('lab').addEventListener('click', () => { const off = $('labels').classList.toggle('off'); $('lab').classList.toggle('on', !off); });
 $('blind').addEventListener('click', () => {
-  if (blind && !blind.open) { blind.open = true; $('blind').textContent = 'Yeni gizli numune'; updateUI(); redraw(); if (scene3) scene3.onCell(false); return; }
+  if (blind && !blind.open) { blind.open = true; $('blind').textContent = 'Yeni gizli örnek'; updateUI(); redraw(); if (scene3) scene3.onCell(false); return; }
   stopSweep('Program durduruldu.');
-  const s = $('sol').value === 'su' ? 'NaCl' : $('sol').value, m = MS.WMAX[s];
-  blind = { s, w: Math.round((0.12 + 0.8 * Math.random()) * m * 1000) / 1000, open: false };
-  $('sol').value = s; setW(); $('blind').textContent = 'Zarfı aç'; $('blind').classList.add('on'); running = true; $('run').textContent = 'Duraklat'; apply();
+  const s = $('sol').value === 'su' ? 'kemik' : $('sol').value, m = MS.WMAX[s];
+  // sunumda gizli değerler önceden seçilir (window.hasta), bulunan değer her seferinde izlerden hesaplanır
+  if (s === 'kemik') { const L = window.hasta, c = L && L.length ? L.push(L.shift()) && L[L.length - 1] : 5 * Math.round(7 + 30 * Math.random()); blind = { s, w: MS.wmg(c), open: false }; }
+  else blind = { s, w: Math.round((0.12 + 0.8 * Math.random()) * m * 1000) / 1000, open: false };
+  $('sol').value = sonS = s; setW(); $('blind').textContent = 'Zarfı aç'; $('blind').classList.add('on'); running = true; $('run').textContent = 'Duraklat'; apply();
 });
 const PROG = [['NaCl', .05], ['NaCl', .10], ['NaCl', .20], ['NaCl', .26], ['KI', .05], ['KI', .10], ['KI', .20], ['KI', .40], ['seker', .20], ['seker', .44]];
-$('sweep').addEventListener('click', () => {
+const PROGK = [60, 80, 100, 120, 150, 200].map(c => ['kemik', MS.wmg(c)]), SWT = 'Kemik eğrisi: miktarı bilinen altı mineral kabı sırayla ışına girer. Genel program: NaCl, KI ve şekerle on hücre. Her hücrede 60 000 iz toplanır.';
+const programla = (b, P) => {
   if (sweep) { stopSweep('Program durduruldu.'); return; }
-  leaveBlind(); points = []; sweep = { i: -1, wait: 0 }; $('sweep').textContent = 'Programı durdur'; $('sweep').classList.add('on'); running = true; $('run').textContent = 'Duraklat'; nextCell();
-});
+  leaveBlind(); points = []; sweep = { i: -1, wait: 0, P }; $(b).textContent = 'Programı durdur'; $(b).classList.add('on'); running = true; $('run').textContent = 'Duraklat'; nextCell();
+};
+$('sweep').addEventListener('click', () => programla('sweep', PROGK)); $('sweepG').addEventListener('click', () => programla('sweepG', PROG));
 function nextCell() {
-  sweep.i++;
+  sweep.i++; const PROG = sweep.P;
+  if (sweep.i >= PROG.length && PROG === PROGK) {
+    let a = 0, b = 0; for (const p of points) { const c = MS.mgw(p.w), q = 1 / p.er ** 2; a += q * c * (p.r - 1); b += q * c * c; }
+    stopSweep('Program bitti. Ayar eğrisi hazır: her 10 mg/cm³ mineral sapmayı yaklaşık %' + fmt(a / b * 1000, 2) + ' artırıyor. Noktalar benzetimle üretildi, yalnız istatistik hata var.'); return;
+  }
   if (sweep.i >= PROG.length) {
     const k = points.filter(p => p.s === 'KI'); let a = 0, b = 0;
     for (const p of k) { const r = ratioTh('KI', p.w); a += ((p.r - r.mol) / p.er) ** 2; b += ((p.r - r.high) / p.er) ** 2; }
@@ -2037,7 +2096,7 @@ function nextCell() {
     stopSweep('Program bitti. Dört KI noktasının eğriye uzaklığı (χ²): Molière ' + fmt(a, 1) + ', Highland ' + fmt(b, 1) + '. Veri ' + win + ' hesabını seçiyor; benzetim zaten ' + (cfg.nature === 'high' ? 'Highland' : 'Molière') + ' ile üretildi. Yalnız istatistik hatalar var.');
     return;
   }
-  const [s, w] = PROG[sweep.i]; $('sol').value = s; setW(); $('w').value = w * 100; sweep.wait = 0.9; apply(true);
+  const [s, w] = PROG[sweep.i]; $('sol').value = sonS = s; setW(); $('w').value = s === 'kemik' ? Math.round(MS.mgw(w)) : w * 100; sweep.wait = 0.9; apply(true);
   $('swInfo').textContent = 'Hücre ' + (sweep.i + 1) + ' / ' + PROG.length + ': ' + solName();
 }
 
@@ -2057,7 +2116,7 @@ function init3D() {
   controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 10; controls.maxDistance = 1200; controls.maxPolarAngle = Math.PI * 0.495;
   const by = 120;
   const views = {
-    genel: { p: [-88, 178, 168], t: [38, 113, -8] }, hucre: { p: [-7, 141, 33], t: [0.5, 118, -1] },
+    genel: { p: [-88, 178, 168], t: [38, 113, -8] }, hucre: { p: [-7, 141, 33], t: [0.5, 118, -1] }, kemik: { p: [-60, 158, 40], t: [-58, 122, -66] },
     miknatis: { p: [40, 215, 300], t: [265, 108, 5] }, ust: { p: [6, 262, 40], t: [7, 118, 0] }
   };
   camera.position.set(...views.genel.p); controls.target.set(...views.genel.t);
@@ -2160,30 +2219,70 @@ function init3D() {
   });
 
   /* hücre kızağı: z ekseninde kayan 7 yuva */
-  const PITCH = 6.2, NS = 7, stage = new THREE.Group(); scene.add(stage);
-  add(box(7, 2, 70), M.dark, 0, 101, 0); add(box(5, 10, 6), M.alu, 0, 95, -30); add(box(5, 10, 6), M.alu, 0, 95, 30); add(box(7, 7, 7), M.black, 0, 101, 38.5);
-  for (const x of [-2.4, 2.4]) add(cyl(0.45, 0.45, 68, 12), M.steel, x, 102.8, 0, { rx: HP });
+  const PITCH = 5.9, NS = 8, stage = new THREE.Group(); scene.add(stage);
+  add(box(7, 2, 80), M.dark, 0, 101, 0); add(box(5, 10, 6), M.alu, 0, 95, -30); add(box(5, 10, 6), M.alu, 0, 95, 30); add(box(7, 7, 7), M.black, 0, 100, 43.6);
+  for (const x of [-2.4, 2.4]) add(cyl(0.45, 0.45, 78, 12), M.steel, x, 102.8, 0, { rx: HP });
   const carriage = add(box(6.4, 1.6, PITCH * NS + 1), M.alu, 0, 104.4, 0, { parent: stage });
   add(box(4.6, 12.2, PITCH * NS - 1), M.dark, 0, 111.2, 0, { parent: stage });
   const cells = [];
-  const labelTex = () => { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 96; const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; return { cv, t }; };
+  const labelTex = () => { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 116; const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; return { cv, t }; };
   for (let i = 0; i < NS; i++) {
-    const g = new THREE.Group(); g.position.set(0, by, (i - 3) * PITCH); stage.add(g);
+    const g = new THREE.Group(); g.position.set(0, by, (3.5 - i) * PITCH); stage.add(g);
     const liq = new THREE.Mesh(box(1, 3.6, 3.8), new THREE.MeshPhysicalMaterial({ color: '#7fc4e8', roughness: 0.06, transparent: true, opacity: 0.72, envMapIntensity: 0.8, depthWrite: false })); liq.renderOrder = 2; g.add(liq);
     const shell = new THREE.Mesh(box(1, 5, 5), M.acrylic); shell.renderOrder = 3; g.add(shell);
     const edge = new THREE.LineSegments(new THREE.EdgesGeometry(box(1, 5, 5)), new THREE.LineBasicMaterial({ color: '#cfe6f5', transparent: true, opacity: 0.55 })); g.add(edge);
     const cap = add(cyl(0.7, 0.7, 0.8, 20), std({ color: '#ffffff', roughness: 0.5 }), 0, 2.9, 0, { parent: g });
-    const L = labelTex(), plate = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 1.65), new THREE.MeshBasicMaterial({ map: L.t, toneMapped: false }));
+    const L = labelTex(), plate = new THREE.Mesh(new THREE.PlaneGeometry(5.3, 2.4), new THREE.MeshBasicMaterial({ map: L.t, color: '#c9cdd2', toneMapped: false }));
     plate.position.set(-2.36, -4.4, 0); plate.rotation.y = -HP; g.add(plate);
     const p2 = plate.clone(); p2.position.x = 2.36; p2.rotation.y = HP; g.add(p2);
-    cells.push({ g, liq, shell, edge, cap, L, z: (i - 3) * PITCH });
+    cells.push({ g, liq, shell, edge, cap, L, z: (3.5 - i) * PITCH });
   }
   const paintCell = (c, name, col, t) => {
-    c.liq.scale.x = t; c.shell.scale.x = t + 0.5; c.edge.scale.x = t + 0.5; c.liq.material.color.set(col).multiplyScalar(0.8); c.liq.material.emissive.set(col).multiplyScalar(name === 'Boş' ? 0 : 0.28); c.cap.material.color.set(col); c.liq.visible = name !== 'Boş';
-    const g = c.L.cv.getContext('2d'); g.fillStyle = '#f4f6f8'; g.fillRect(0, 0, 256, 96); g.fillStyle = '#12161d'; g.font = '700 42px Space Grotesk, Arial'; g.textAlign = 'center'; g.fillText(name, 128, 62); c.L.t.needsUpdate = true;
+    c.liq.scale.x = t; c.shell.scale.x = t + 0.5; c.edge.scale.x = t + 0.5; c.liq.material.color.set(col).multiplyScalar(0.62); c.liq.material.emissive.set(col).multiplyScalar(name === 'Boş' ? 0 : 0.28); c.cap.material.color.set(col); c.liq.visible = name !== 'Boş';
+    const g = c.L.cv.getContext('2d'), [a, b] = name.split('|'); g.fillStyle = col; g.fillRect(0, 0, 256, 116); g.fillStyle = '#12161d'; g.textAlign = 'center'; g.font = '700 ' + (b ? 46 : 52) + 'px Space Grotesk, Arial'; g.fillText(a, 128, b ? 52 : 76, 244); if (b) { g.font = '600 34px Inter, Arial'; g.fillText(b, 128, 98, 240); } c.L.t.needsUpdate = true;
   };
-  [['Boş', '#ffffff'], ['Saf su', SCOL.su], ['NaCl %10', SCOL.NaCl], ['KI %20', SCOL.KI], ['NaCl %26', SCOL.NaCl], ['Şeker %44', SCOL.seker], ['KI %10', SCOL.KI]].forEach((d, i) => paintCell(cells[i], d[0], d[1], 2));
-  let slot = 3, stageZ = 0, stageT = 0;
+  const YER = k => k.kisa + '|' + k.mg + ' mg/cm³'; // sabit yuvalar: 0 gizli hasta örneği, 1-3 kemik kapları (erime, azalmış, sağlıklı), 4 su, 5 boş; 6 ve 7 öteki çözeltiler için
+  [['Hasta|?', '#c9a7ff'], ...KEMIK.slice().reverse().map(k => [YER(k), k.col]), ['Su|ilik yerine', SCOL.su], ['Boş', '#ffffff'], ['KI %20', SCOL.KI], ['NaCl %10', SCOL.NaCl]].forEach((d, i) => paintCell(cells[i], d[0], d[1], 2));
+  let slot = 3, stageZ = -cells[3].z, stageT = stageZ;
+
+  /* kemik modelleri: aynı süngerimsi kemiğin üç hâli. Çubuk ağı Voronoi hücrelerinin kenarlarından, yüzey "surface nets" ile */
+  const kemikGeo = (() => {
+    let sd = 20271; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647, K = 5, N = 35, P = [], F = new Float32Array(3 * (N + 1) ** 3), I = new Int32Array(3 * (N + 1) ** 3), ix = (x, y, z) => x + (N + 1) * (y + (N + 1) * z), KK = K + 2;
+    for (let i = 0; i < KK ** 3; i++) P.push([i % KK - 1 + .12 + .76 * rn(), Math.floor(i / KK) % KK - 1 + .12 + .76 * rn(), Math.floor(i / KK / KK) - 1 + .12 + .76 * rn()]);
+    for (let z = 0; z <= N; z++) for (let y = 0; y <= N; y++) for (let x = 0; x <= N; x++) {
+      const p = [x / N * K, y / N * K, z / N * K], c = p.map(v => Math.min(K, Math.floor(v) + 1)), b = [9, 9, 9], q = [0, 0, 0];
+      for (let k = -1; k <= 1; k++) for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const a = c[0] + i, m = c[1] + j, n = c[2] + k; if (a < 0 || m < 0 || n < 0 || a >= KK || m >= KK || n >= KK) continue; const id = a + KK * (m + KK * n), s = P[id], d = Math.hypot(s[0] - p[0], (s[1] - p[1]) * .82, s[2] - p[2]); if (d < b[0]) { b[2] = b[1]; q[2] = q[1]; b[1] = b[0]; q[1] = q[0]; b[0] = d; q[0] = id; } else if (d < b[1]) { b[2] = b[1]; q[2] = q[1]; b[1] = d; q[1] = id; } else if (d < b[2]) { b[2] = d; q[2] = id; } }
+      const o = 3 * ix(x, y, z); for (let i = 0; i < 3; i++) { F[o + i] = b[i]; I[o + i] = q[i]; }
+    }
+    const hash = (...a) => { let h = 17; for (const v of a.sort((x, y) => x - y)) h = Math.imul(h ^ v, 2654435761) >>> 0; h ^= h >>> 15; return (Math.imul(h, 2246822519) >>> 0) / 4294967296; };
+    // r: çubuk yarıçapı, w: levha kalınlığı, lv: levha oranı, kay: kopan çubuk oranı
+    return ({ r, w, lv, kay }, S) => {
+      const G = new Float32Array((N + 1) ** 3); let dolu = 0;
+      for (let z = 0; z <= N; z++) for (let y = 0; y <= N; y++) for (let x = 0; x <= N; x++) { const i = ix(x, y, z), o = 3 * i; let v = (F[o + 2] - F[o]) * .62 - (hash(I[o], I[o + 1], I[o + 2]) < kay ? -.2 : r); if (hash(I[o], I[o + 1]) < lv) v = Math.min(v, (F[o + 1] - F[o]) * .5 - w); if (v < 0) dolu++; G[i] = !x || !y || !z || x === N || y === N || z === N ? Math.max(v, .02) : v; }
+      const pos = [], idx = [], id = new Int32Array(N ** 3).fill(-1), C8 = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]], ED = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]], cid = (x, y, z) => x + N * (y + N * z);
+      for (let z = 0; z < N; z++) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const g = C8.map(c => G[ix(x + c[0], y + c[1], z + c[2])]); let n = 0, a = 0, b = 0, c = 0; for (const [i, j] of ED) if (g[i] < 0 !== g[j] < 0) { const t = g[i] / (g[i] - g[j]); a += C8[i][0] + t * (C8[j][0] - C8[i][0]); b += C8[i][1] + t * (C8[j][1] - C8[i][1]); c += C8[i][2] + t * (C8[j][2] - C8[i][2]); n++; } if (n) { id[cid(x, y, z)] = pos.length / 3; pos.push(((x + a / n) / N - .5) * S, ((y + b / n) / N - .5) * S, ((z + c / n) / N - .5) * S); } }
+      const quad = (a, b, c, d, f) => f ? idx.push(a, b, c, a, c, d) : idx.push(a, c, b, a, d, c);
+      for (let z = 1; z < N; z++) for (let y = 1; y < N; y++) for (let x = 1; x < N; x++) { const s = G[ix(x, y, z)] < 0;
+        if (s !== G[ix(x + 1, y, z)] < 0) quad(id[cid(x, y - 1, z - 1)], id[cid(x, y, z - 1)], id[cid(x, y, z)], id[cid(x, y - 1, z)], s);
+        if (s !== G[ix(x, y + 1, z)] < 0) quad(id[cid(x - 1, y, z - 1)], id[cid(x - 1, y, z)], id[cid(x, y, z)], id[cid(x, y, z - 1)], s);
+        if (s !== G[ix(x, y, z + 1)] < 0) quad(id[cid(x - 1, y - 1, z)], id[cid(x, y - 1, z)], id[cid(x, y, z)], id[cid(x - 1, y, z)], s); }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals(); geo.userData.dolu = dolu / (N + 1) ** 3; return geo;
+    };
+  })();
+  const KX = -58, KZ = -66, KS = 21, kemikler = [], boneMat = std({ color: '#efe6d2', roughness: 0.72, envMapIntensity: 0.5 }), ilikMat = new THREE.MeshPhysicalMaterial({ color: '#8e2114', roughness: 0.3, transparent: true, opacity: 0.58, envMapIntensity: 0.5, depthWrite: false });
+  add(box(88, 3, 34), M.dark, KX, 107, KZ); for (const [x, z] of [[-40, -13], [40, -13], [-40, 13], [40, 13]]) add(box(4, 106, 4), M.dark, KX + x, 53, KZ + z);
+  const yazi = (w, h, W, H, f) => new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: canvasTex(w, h, f), color: '#c9cdd2', toneMapped: false }));
+  { const t = yazi(1408, 120, 88, 7.5, (g, w, h) => { g.fillStyle = '#101a2b'; g.fillRect(0, 0, w, h); g.fillStyle = '#EEF3F8'; g.font = '600 58px Space Grotesk, Arial'; g.textAlign = 'center'; g.fillText('Süngerimsi kemik modeli (yaklaşık 40 kat). Kırmızı: kemik iliği', w / 2, 80, w - 40); }); t.position.set(KX, 103.6, KZ + 17.6); scene.add(t); }
+  [{ r: .137, w: .07, lv: .1, kay: 0 }, { r: .114, w: .05, lv: .03, kay: .08 }, { r: .095, w: .05, lv: 0, kay: .28 }].forEach((o, i) => {
+    const k = KEMIK[i], x = KX + (i - 1) * 28.5, g = new THREE.Group(); g.position.set(x, 110 + KS / 2, KZ); scene.add(g);
+    const b = add(kemikGeo(o, KS), boneMat, 0, 0, 0, { parent: g }), il = add(box(KS - .5, KS * .5, KS - .5), ilikMat, 0, -KS * .25 + .2, 0, { parent: g, cast: false, recv: false }); il.renderOrder = 4;
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(box(KS + 1.6, KS + 1.6, KS + 1.6)), new THREE.LineBasicMaterial({ color: k.col, transparent: true, opacity: 0 })); g.add(e);
+    const taban = add(box(KS + 3, 1.4, KS + 3), std({ color: k.col, roughness: 0.6, envMapIntensity: 0.3 }), 0, -KS / 2 - .9, 0, { parent: g });
+    const t = yazi(512, 150, 24, 7, (c, w, h) => { c.fillStyle = k.col; c.fillRect(0, 0, w, h); c.fillStyle = '#12161d'; c.textAlign = 'center'; c.font = '700 60px Space Grotesk, Arial'; c.fillText(k.ad, w / 2, 64, w - 24); c.font = '600 48px Inter, Arial'; c.fillText(k.mg + ' mg/cm³', w / 2, 126); }); t.position.set(0, KS / 2 + 5.6, -KS / 2 + 1); g.add(t);
+    for (const s of [-1, 1]) add(cyl(.35, .35, KS + 10, 8), M.steel, s * 11.4, 4.2, -KS / 2 + .5, { parent: g });
+    kemikler.push({ g, e, k, dolu: b.geometry.userData.dolu, tri: b.geometry.index.count / 3 });
+  });
+  const kemikIsik = new THREE.SpotLight('#fff3e0', 0.9, 260, 0.5, 0.7, 1); kemikIsik.position.set(KX - 20, 225, 40); kemikIsik.target.position.set(KX, 120, KZ); scene.add(kemikIsik, kemikIsik.target);
 
   /* mıknatıs (açıklık 150 × 35 cm, boy 100 cm) */
   const mx = 170, mg = new THREE.Group(); mg.position.set(mx, by, 0); scene.add(mg);
@@ -2271,14 +2370,17 @@ function init3D() {
     if (seg.instanceColor) seg.instanceColor.needsUpdate = true;
     for (let i = 0; i < NHIT; i++) if (hitA[i] > 0) { hitA[i] = Math.max(0, hitA[i] - dt * 0.45); const v = hitA[i]; col.setRGB(v, v * .72, v * .25); hits.setColorAt(i, col); } hits.instanceColor.needsUpdate = true;
   }
-  let emit = 0, scrT = 0;
+  const kemL = label('Kemik modelleri', KX, 151, KZ);
+  let emit = 0, scrT = 0, ek = 6;
   function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); labelR.setSize(w, h); camera.aspect = w / h; camera.fov = w / h < 1 ? 52 : 38; camera.updateProjectionMatrix(); }
   const ro = new ResizeObserver(resize); ro.observe(host); resize();
   function onCell(move) {
     const hid = blind && !blind.open;
-    if (move) { slot = (slot + 1) % NS; stageT = -(slot - 3) * PITCH; }
-    paintCell(cells[slot], hid ? '?' : solName(), hid ? '#c9a7ff' : SCOL[cfg.s], cfg.t); for (const c of cells) { const on = c === cells[slot]; c.edge.material.color.set(on ? '#ffd27a' : '#cfe6f5'); c.edge.material.opacity = on ? 1 : 0.4; c.liq.scale.x = cfg.t; c.shell.scale.x = cfg.t + 0.5; c.edge.scale.x = cfg.t + 0.5; }
-    cellL.element.textContent = 'Işındaki hücre: ' + (hid ? 'gizli numune' : solName());
+    const kb = kabOf(cfg), gz = blind && blind.s === 'kemik';
+    if (move) { slot = gz ? 0 : cfg.s === 'su' ? 4 : kb ? 3 - KEMIK.indexOf(kb) : (ek = 13 - ek); stageT = -cells[slot].z; }
+    if (!slot || slot > 5) paintCell(cells[slot], gz ? 'Hasta|' + (hid ? '?' : mgOf(cfg) + ' mg/cm³') : hid ? '?' : cfg.s === 'kemik' ? 'Kemik|' + mgOf(cfg) + ' mg/cm³' : solName(), gz || hid ? '#c9a7ff' : colOf(cfg), cfg.t); if (!gz && move) paintCell(cells[0], 'Hasta|?', '#c9a7ff', cfg.t);
+    for (const q of kemikler) { const on = !hid && cfg.s === 'kemik' && q.k === KEMIK[2 - sinif(mgOf(cfg))]; q.e.material.opacity = on ? 1 : 0; q.g.scale.setScalar(on ? 1.06 : 1); q.g.position.y = 110 + KS / 2 * (on ? 1.06 : 1) + (on ? .1 : 0); } for (const c of cells) { const on = c === cells[slot]; c.edge.material.color.set(on ? '#ffd27a' : '#cfe6f5'); c.edge.material.opacity = on ? 1 : 0.4; c.liq.scale.x = cfg.t; c.shell.scale.x = cfg.t + 0.5; c.edge.scale.x = cfg.t + 0.5; }
+    cellL.element.textContent = 'Işındaki hücre: ' + (hid ? (gz ? 'gizli hasta örneği' : 'gizli numune') : solName());
   }
   const ready = () => Math.abs(stageZ - stageT) < 0.05;
   function frame(dt) {
@@ -2289,7 +2391,7 @@ function init3D() {
     stepTracks(dt); scrT -= dt; if (scrT <= 0) { scrT = 0.25; const g = scv.getContext('2d'); drawHist(g, 768, 440, true); stx.needsUpdate = true; }
     renderer.render(scene, camera); labelR.render(scene, camera);
   }
-  scene3 = { frame, onCell, ready, single() { const o = {}; MS.shoot(S, rand, o); launch(o, true); if ($('cam').value === 'genel') { $('cam').value = 'hucre'; goto('hucre'); } }, dbg: { camera, controls, views, renderer, tracks, scene } };
+  scene3 = { frame, onCell, ready, single() { const o = {}; MS.shoot(S, rand, o); launch(o, true); if ($('cam').value === 'genel') { $('cam').value = 'hucre'; goto('hucre'); } }, dbg: { kemikler, camera, controls, views, renderer, tracks, scene } };
   onCell(false);
 }
 cfg = readCfg(); setW(); apply();
