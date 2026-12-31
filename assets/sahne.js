@@ -25,7 +25,7 @@ window.SAHNE = function (S) {
   /* bilgi kutusu ve görseller dışında kalan alanın ortasına bakılır */
   function yer() {
     var st = E('stage'), W = st.clientWidth, H = st.clientHeight, pw = E('ppan').offsetWidth, ph = E('ppan').offsetHeight, gh = gor.hidden ? 0 : gor.offsetHeight; if (!W || !H) return;
-    if (dar()) { var fh = Math.max(.3, (H * .48 - gh) / H); LAB.kaydir(0, (1 - fh) / 2, 1, fh); }
+    if (dar()) { var fh = Math.max(.3, (H * .43 - gh) / H); LAB.kaydir(0, (1 - fh) / 2, 1, fh); }
     else { var fw = (W - pw - 30) / W, h = Math.max(.45, (H - gh) / H); LAB.kaydir((1 - fw) / 2, (1 - h) / 2, fw, h); }
   }
   addEventListener('adim', function (e) {

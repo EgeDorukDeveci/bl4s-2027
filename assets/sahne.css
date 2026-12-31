@@ -33,10 +33,10 @@
 .sahne.kutusuz #ppan{display:none}
 @media(max-width:860px),(max-aspect-ratio:1/1){
 #app.sunum.sahne{--u:9px;--kutu:100%;grid-template:"stage" minmax(0,1fr) "pbar" auto / minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
-.sahne #ppan{align-self:end;width:calc(100% - 12px);max-height:52%;margin:0 6px 6px;padding:12px 14px;gap:9px;overflow-y:auto;border-top:1px solid var(--line)}
+.sahne #ppan{align-self:end;width:calc(100% - 12px);max-height:57%;margin:0 6px 6px;padding:12px 14px;gap:9px;overflow-y:auto;border-top:1px solid var(--line)}
 .sahne #pb{font-size:22px}.sahne #pm{font-size:16.5px!important}.sahne #pw{font-size:14px;margin-bottom:2px}
-.sahne #pg{height:190px;min-height:190px;flex:none}
-#ssol{width:100%;height:48%;align-self:start;padding:6px}
+.sahne #pg{height:158px;min-height:158px;flex:none}
+#ssol{width:100%;height:43%;align-self:start;padding:6px}
 #sgor{font-size:13.5px}#sgor li{width:min(29vw,118px)}#sgor.iki li{width:min(40vw,160px)}#sgor p{font-size:12.5px}
 .sciz3 #sgor li,.sciz3 #sgor.iki li{width:74px}.sciz3 #sgor small{display:none}
 }
