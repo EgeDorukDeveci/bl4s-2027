@@ -138,7 +138,7 @@ body.sunum #duzenek .genis{max-height:640px}
 D={az:[[4.2,0,5,5,0,4.2],[5]],olc:[[4.2,0,3.5,3.5,0,6],[2,3]],tuk:[[4.2,0,5,3.5,0,6],[3]],faz:[[7.5,0,5,5,1.5,6],[4]]},U=document.getElementById('durum'),K=document.getElementById('cub');
 function f(v){return String(v).replace('.',',')}
 K.innerHTML=R.map(function(r,i){return '<div class="cs'+(i===5?' son':'')+'"><span>'+r+'</span><div><em><span><i style="background:var(--cam)"></i></span><b></b></em><em><span><i style="background:var(--pp)"></i></span><b></b></em></div></div>'}).join('');
-function ciz(){var s=U.querySelector('li.on'),k=s&&s.dataset.k,d=D[k||'az'];[].forEach.call(K.children,function(e,i){var q=e.querySelectorAll('em'),bos=!k&&i>0;e.classList.toggle('gizli',bos);e.classList.toggle('sec',!!k&&d[1].indexOf(i)>=0);[cam[i],d[0][i]].forEach(function(v,j){q[j].querySelector('i').style.width=(bos?0:v/8*100)+'%';q[j].lastChild.textContent=bos?'':f(v)})})}
+function ciz(){var s=U.querySelector('li.on'),k=s&&s.dataset.k,d=D[k||'az'];[].forEach.call(K.children,function(e,i){var q=e.querySelectorAll('em'),bos=!k&&i>0;e.classList.toggle('gizli',bos);e.classList.toggle('sec',!!k&&d[1].indexOf(i)>=0);[cam[i],d[0][i]].forEach(function(v,j){q[j].querySelector('i').style.width=(bos?0:v/8*100)+'%';q[j].lastChild.textContent=bos?' ':f(v)})})}
 new MutationObserver(ciz).observe(U,{subtree:true,attributes:true,attributeFilter:['class']});ciz();})();
 </script>
 <script src="../../assets/bolum.js"></script>
