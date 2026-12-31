@@ -18,7 +18,7 @@ SAHNE((() => {
 
     { s: 5, b: 'Kemiğin içinde ne değişir?',
       m: [['Omurganın içi', 'Sünger gibidir. İnce kemik çubuklarının arasını kemik iliği doldurur.'],
-        ['Kemik erimesi', '50 yaş üstündeki her 3 kadından 1’i ve her 5 erkekten 1’i, buna bağlı bir kırık yaşar.'],
+        ['Kemik erimesi', '50 yaş üstündeki her 3 kadından 1’i ve her 5 erkekten 1’i, kalan ömründe buna bağlı bir kırık yaşar.'],
         ['Mineral yoğunluğu', '1 cm³ kemikteki mineralin kütlesidir. 120 mg’ın üstü normal, 80 mg’ın altı kemik erimesidir.', 'tomografi']],
       not: 'Modeller yaklaşık 40 kat büyüktür. Beyaz olan kemik, kırmızı olan iliktir. Işına girmezler, kapta gerçek kemik yok.',
       cam: [[-60, 158, 40], [-58, 122, -66]], lab: [],
