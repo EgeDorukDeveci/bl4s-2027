@@ -10,6 +10,7 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/bolum.css">
+<link rel="stylesheet" href="uc.css">
 <style>
 .cizim text{fill:var(--soft);font-size:15px}.cizim .b{fill:var(--ink);font-weight:600}.cizim .k{fill:var(--muted);font-size:13.5px}.cizim .o{fill:#C8D6E6;font-size:14px}
 .cizim .no{fill:#05131a;font-weight:700;font-size:14px;text-anchor:middle}.cizim .r{text-anchor:end}.cizim .m{text-anchor:middle}.cizim .olcu{stroke:#7F93AE;stroke-width:1.2;fill:none}
@@ -162,6 +163,8 @@ K.innerHTML=R.map(function(r,i){return '<div class="cs'+(i===5?' son':'')+'"><sp
 function ciz(){var s=U.querySelector('li.on'),k=s&&s.dataset.k,d=D[k||'az'];[].forEach.call(K.children,function(e,i){var q=e.querySelectorAll('em'),bos=!k&&i>0;e.classList.toggle('gizli',bos);e.classList.toggle('sec',!!k&&d[1].indexOf(i)>=0);[cam[i],d[0][i]].forEach(function(v,j){q[j].querySelector('i').style.width=(bos?0:v/8*100)+'%';q[j].lastChild.textContent=bos?' ':f(v)})})}
 new MutationObserver(ciz).observe(U,{subtree:true,attributes:true,attributeFilter:['class']});ciz();})();
 </script>
+<button class="uc-ac" data-uc hidden>3B düzenek</button>
 <script src="../../assets/bolum.js"></script>
+<script src="motor.js"></script>
 </body>
 </html>
