@@ -6,7 +6,7 @@ window.UCADIM=[{"h":"Projenin amacı","p":[{"k":"genel","e":"bos","m":"<p class=
   var $ = function (s) { return kok.querySelector(s); }, kucuk = function () { return innerWidth < 900 || innerHeight > innerWidth; }, azH = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function varMi() { try { var c = document.createElement('canvas'), o = { failIfMajorPerformanceCaveat: !/[?&]3b/.test(location.search) }, g = c.getContext('webgl2', o) || c.getContext('webgl', o); if (!g) return false; var x = g.getExtension('WEBGL_lose_context'); x && x.loseContext(); return true; } catch (e) { return false; } }
   var kuru0 = /[?&]3b=yerlesim/.test(location.search), destek = varMi() || kuru0, istek = function () { var m = location.hash.match(/^#sunum(?:-(\d+))?$/); return m ? Math.max(1, Math.min(A.length, +m[1] || 1)) - 1 : -1; };
-  var bellek = {}, OTO = false || /[?&]3b/.test(location.search);
+  var bellek = {}, OTO = true || /[?&]3b/.test(location.search);
   function hal(k, v) { if (v !== undefined) bellek[k] = v; try { if (v === undefined) return sessionStorage.getItem(k) || bellek[k]; sessionStorage.setItem(k, v); } catch (e) { return bellek[k]; } }
   function betik(ad) { return new Promise(function (ok, hata) { var s = document.createElement('script'); s.src = yol + ad; s.onload = ok; s.onerror = hata; document.head.appendChild(s); }); }
   function kur() {
