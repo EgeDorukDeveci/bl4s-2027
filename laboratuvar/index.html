@@ -9896,7 +9896,7 @@ LAB.sunum((() => {
     not: 'Ölçümlerin su ve ışın koşulları birbirinden farklıdır. Kaynak: Hahn, 2025 derlemesi.',
     cam: [[-15.5, 6.5, 17], [.8, -.6, -.2]], lab: ['Borosilikat', 'Kuvars', 'PP', 'PS'],
     gir: a => fl(a, {}, 'vMac'), kare: a => { const k = Math.floor(a.t / 7) % 2; if (k !== a.m.k) { a.m.k = k; a.put({ kap: k ? 'pp' : 'cam' }); a.m.v = a.t + 1.6; } if (a.m.v && a.t > a.m.v) { a.m.v = 0; a.click('fire'); } } },
-  { s: 1, b: 'Deney düzeneği', cam: [[-32, 28, 72], [5, 3, 0]], lab: ['ışın çıkış', 'radyokromik', 'numune robotu', 'ışın durdurucu'],
+  { s: 1, b: 'Deney düzeneği', not: 'Bu, ilk sunumdaki düzenektir. Güncel düzenek sitenin 2. Kısım sayfasındadır.', cam: [[-32, 28, 72], [5, 3, 0]], lab: ['ışın çıkış', 'radyokromik', 'numune robotu', 'ışın durdurucu'],
     m: [['Genel düzen', 'Işın soldan çıkar, sıradaki kaptan geçer, arkasındaki filme çarpar ve durdurucuda biter. Kapları robot değiştirir.'], ['Nerede?', 'CERN’deki CLEAR hızlandırıcısı. İki doz hızını da aynı makine verebilir.']],
     p: [
       { ad: 'Işın çıkış penceresi', kutu: [-18, 0, 0, 7, 9, 9], cam: [[-4, 9, 27], [-15, 0, 0]], m: [['Ne yapar?', 'Elektron demeti buradan havaya çıkar ve kaba ulaşır.'], ['Neden önemli?', 'Normal hız da FLASH da aynı pencereden gelir. Yalnız atımların sayısı ve yükü değişir.']] },
