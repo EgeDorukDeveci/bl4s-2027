@@ -1,6 +1,6 @@
 /* Tam ekran 3B düzenek üstünde anlatım.
    Açılış: laboratuvar/index.html?k=AD#sunum  ->  2-kisim/AD/anlatim.js yüklenir, o da SAHNE({...}) çağırır.
-   SAHNE({ baslik, don:'../2-kisim/AD/index.html' (Kapat buraya döner), cizimli:'../2-kisim/AD/index.html?cizim' (yavaş/WebGL'siz bilgisayarda buraya geçer), harita:[3B adımı -> çizimli ekran no], cizimler:{ad:'<svg class="cizim">..'}, adimlar:[...] })
+   SAHNE({ baslik, ust: kutunun en üst satırı, don:'../2-kisim/AD/index.html' (Kapat buraya döner), cizimli:'../2-kisim/AD/index.html?cizim' (yavaş/WebGL'siz bilgisayarda buraya geçer), harita:[3B adımı -> çizimli ekran no], cizimler:{ad:'<svg class="cizim">..'}, adimlar:[...] })
    Adım alanları laboratuvar sunumuyla aynıdır (kaynak/sunum.js): d, s, b, m, n, vur, not, cam, lab, g, live, gir, kare, cik, p, lej.
    Ek alanlar:  ciz: çizim adı ya da adları (düğmeyle açılır; WebGL yoksa arka plan olur)
                 gor: [{src, ad, alt, renk}], gorNot: 'kısa not', gorOn: a => öne çıkan görselin sırası (-1 yok), gorG: görsel genişliği (birim --u)
@@ -14,6 +14,7 @@ window.SAHNE = function (S) {
   var cb = document.createElement('button'); cb.id = 'scizb'; cb.type = 'button'; cb.textContent = 'Ölçülü çizimi aç'; E('ppan').append(cb);
   function dar() { return matchMedia('(max-width:860px),(max-aspect-ratio:1/1)').matches; }
   function camYok() { return !(LAB.dbg && LAB.dbg.R); }
+  function yazilim() { try { var g = LAB.dbg.R.getContext(), d = g.getExtension('WEBGL_debug_renderer_info'); return !!d && /swiftshader|llvmpipe|software|basic render/i.test(g.getParameter(d.UNMASKED_RENDERER_WEBGL)); } catch (e) { return false; } }
   function cizAc(v) { if (v) { app.append(ciz); ciz.classList.add('ac'); } else { ciz.classList.remove('ac'); sol.insertBefore(ciz, gor); } }
   function cizKur() {
     var k = A && A.ciz ? [].concat(A.ciz) : [], q = A && A.p && LAB.sun && LAB.sun.p ? A.p[LAB.sun.p - 1] : null; if (k.length > 1 && dar()) k = [k[0]];
@@ -28,7 +29,7 @@ window.SAHNE = function (S) {
     else { var fw = (W - pw - 30) / W, h = Math.max(.45, (H - gh) / H); LAB.kaydir((1 - fw) / 2, (1 - h) / 2, fw, h); }
   }
   addEventListener('adim', function (e) {
-    var ayni = A === e.detail.A; A = e.detail.A; cizAc(false); cizKur(); app.classList.toggle('sciz3', camYok());
+    var ayni = A === e.detail.A; A = e.detail.A; cizAc(false); cizKur(); app.classList.toggle('sciz3', camYok()); E('ppan').classList.toggle('gr', !!A.g); if (S.ust) E('pw').textContent = S.ust;
     if (!ayni) { son = -2; gor.hidden = !A.gor; gor.classList.toggle('duz', !A.gorOn); gor.classList.toggle('iki', !!A.gor && A.gor.length < 3); gor.style.setProperty('--g', A.gorG || 15);
       if (A.gor) { gor.firstChild.innerHTML = A.gor.map(function (g) { return '<li style="--c:' + (g.renk || '') + '"><img src="' + g.src + '" width="880" height="800" alt="' + (g.tarif || g.ad) + '"><b>' + g.ad + '</b>' + (g.alt ? '<small>' + g.alt + '</small>' : '') + '</li>'; }).join(''); gor.lastChild.textContent = A.gorNot || ''; gor.lastChild.hidden = !A.gorNot; } }
     yer(); requestAnimationFrame(yer);
@@ -60,7 +61,7 @@ window.SAHNE = function (S) {
       requestAnimationFrame(say);
     };
     requestAnimationFrame(say);
-    var bek = setInterval(function () { if (LAB.sun && LAB.sun.a) { clearInterval(bek); if (camYok() && !kal) cizimli(); } else if (performance.now() - t0 > 25000) { clearInterval(bek); if (!kal) cizimli(); } }, 300);
+    var bek = setInterval(function () { if (LAB.sun && LAB.sun.a) { clearInterval(bek); if ((camYok() || yazilim()) && !kal) cizimli(); } else if (performance.now() - t0 > 25000) { clearInterval(bek); if (!kal) cizimli(); } }, 300);
   }
   S.adimlar.don = S.don; LAB.sunum(S.adimlar);
   if (!/^#sunum/.test(location.hash)) history.replaceState(null, '', '#sunum');
