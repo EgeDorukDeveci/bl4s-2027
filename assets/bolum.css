@@ -62,7 +62,7 @@
 .sira .kap{height:104px;border:2px solid var(--c);border-radius:8px;margin-bottom:9px;position:relative;overflow:hidden;background:#0C1220}
 .sira .kap::before{content:'';position:absolute;inset:auto 5px 5px;height:calc(var(--d)*1%);background:var(--c);opacity:.42;border-radius:4px}
 .sira .kap span{position:absolute;inset:7px 0 auto;font:600 15px/1 var(--head)}
-@media(max-width:860px){.sira{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 10px}.sira .kap{height:84px}}
+@media(max-width:860px){.sira{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 10px}.sira .kap{height:92px}.sira .kap::before{height:calc(var(--d)*.9%)}}
 .adimlar{margin:0;padding:0;list-style:none;counter-reset:a}
 .adimlar li{counter-increment:a;position:relative;padding:0 0 14px 38px;color:#D5DFEA}
 .adimlar li::before{content:counter(a);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#05131a;font:700 14px/24px 'Inter',Arial,sans-serif;text-align:center}
