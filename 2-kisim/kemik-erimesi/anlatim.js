@@ -79,6 +79,7 @@ SAHNE((() => {
       gir: a => cz(a, { sol: 'su' }), kare: a => { sira(a, 5, [0, 150, 60, 200, 0, 100, 120, 80]); } },
 
     { s: 5, b: 'Ayar eğrisi', g: 'ratio',
+      not: 'Noktalar hep birlikte biraz kayarsa nedeni su ölçümünün hatasıdır. Bu yüzden su üç kez ölçülür.',
       m: [['Nasıl çizilir?', 'Miktarı bilinen altı kap ölçülür. Her nokta bir kaptır.'],
         ['Ne işe yarar?', 'Çizgi sapmayı minerale çevirir: her 10 mg, sapmayı yaklaşık %0,8 artırır.', 'yapay veri']],
       cam: [[-46, 158, 78], [0, 115, 0]], lab: ['Işındaki hücre'],
