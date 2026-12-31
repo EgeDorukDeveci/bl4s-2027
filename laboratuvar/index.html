@@ -3211,7 +3211,7 @@ const setLamp = s => lamp.forEach((m, i) => m.color.set(i === s.i ? '#5df0a0' : 
 /* ---------- çizim ---------- */
 const clampCam = s => { const p = cam.position; p.x = Math.min(s.R - 14, Math.max(s.L + 14, p.x)); p.y = Math.min(HC - 60, Math.max(8, p.y + s.y)) - s.y; p.z = Math.min(ZF - 60, Math.max(ZB + 20, p.z)); };
 function shoot(s, sc, c, fake) { // istasyonun render() çağrısı buraya gelir
-  s.cam = c; if (s.dry || s !== cur || move) return;
+  s.cam = c; if (s.dry || s !== cur || move) return; if (c.view !== kay) { c.view = kay; c.updateProjectionMatrix(); } cam.view = kay;
   if (sc !== s.main) { R.toneMappingExposure = fake.toneMappingExposure; R.render(sc, c); s.deep = true; return; } // mikroskobik sahne kendi ışıklarıyla
   const deep = sc.fog && (sc.fog.near < 50 || c.position.y > 1500), d = s.controls[0] ? c.position.distanceTo(s.controls[0].target) : 100;
   cam.position.copy(c.position); cam.quaternion.copy(c.quaternion); cam.fov = c.fov; cam.aspect = c.aspect; if (!deep) clampCam(s); cam.near = Math.min(4, Math.max(.2, d * .02)); cam.updateProjectionMatrix();
@@ -3316,7 +3316,7 @@ function arac(s) {
     fmt: (x, d) => (x || 0).toFixed(d).replace('.', ','), on: i => { E('pm').querySelectorAll('li').forEach((l, j) => { l.classList.toggle('on', j === i); }); } };
 }
 function sunumAc(i) { if (!sun) { sun = { i: -1 }; E('app').classList.add('sunum'); E('dock').hidden = E('nav').hidden = E('list').hidden = true; E('ppan').hidden = E('pbar').hidden = false; try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { if (sun) sun.kilit = w; else w.release(); }).catch(() => { }); } catch (e) { } } adim(i); }
-function sunumKapat() { if (!sun) return; vurgu(null); if (sun.a && AD[sun.i].cik) AD[sun.i].cik(sun.a); grafikGeri(); etiket(null); if (sun.kilit) sun.kilit.release().catch(() => { }); const s = ST[AD[sun.i].s]; sun = null; E('app').classList.remove('sunum'); E('dock').hidden = E('nav').hidden = false; E('ppan').hidden = E('pbar').hidden = true; if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); if (R) size(); fit(s); head(move ? move.to : cur); try { history.replaceState(null, '', '#' + s.hash); } catch (e) { } }
+function sunumKapat() { if (!sun) return; if (AD.don) { location.href = AD.don; return; } vurgu(null); if (sun.a && AD[sun.i].cik) AD[sun.i].cik(sun.a); grafikGeri(); etiket(null); if (sun.kilit) sun.kilit.release().catch(() => { }); const s = ST[AD[sun.i].s]; sun = null; E('app').classList.remove('sunum'); E('dock').hidden = E('nav').hidden = false; E('ppan').hidden = E('pbar').hidden = true; if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); if (R) size(); fit(s); head(move ? move.to : cur); try { history.replaceState(null, '', '#' + s.hash); } catch (e) { } }
 function grafikGeri() { if (sun && sun.g) { sun.g.c.removeAttribute('style'); sun.g.yer.replaceWith(sun.g.c); sun.g = null; } }
 /* istasyonun kendi grafiği bilgi kutusuna taşınır; yazıları uzaktan okunsun diye büyütülür */
 function grafik(id) { grafikGeri(); const w = E('pg'); w.hidden = !id; if (!id) return; const c = E(id), yer = document.createComment(''); c.replaceWith(yer); w.append(c); sun.g = { c, yer }; olcek(); }
@@ -3328,7 +3328,10 @@ function adim(i, son) {
   if (R) { init(s); if (s !== cur && s.controls[0] && A.cam) { s.controls[0].object.position.copy(kam(A.cam)); s.controls[0].target.set(...A.cam[1]); } }
   go(A.s);
 }
-const kam = c => { const t = V(...c[1]), a = cam.aspect; return V(...c[0]).sub(t).multiplyScalar(a < 1.15 ? Math.min(1.5, 1.15 / a) : 1).add(t); };
+/* kay: bilgi kutusu sahnenin üstündeyse görüntüyü boş kalan alanın ortasına kaydırır; bos: boş alanın genişlik ve yükseklik payı */
+let kay = null; const bos = { w: 1, h: 1 };
+function kaydir(x, y, w, h) { bos.w = w; bos.h = h; kay = x || y ? { enabled: true, fullWidth: 1, fullHeight: 1, offsetX: x, offsetY: y, width: 1, height: 1 } : null; }
+const kam = c => { const t = V(...c[1]), a = cam.aspect * bos.w; return V(...c[0]).sub(t).multiplyScalar(bos.w * bos.h < 1 ? Math.min(2.3, Math.max(1 / bos.h, 1.15 / a)) : a < 1.15 ? Math.min(1.5, 1.15 / a) : 1).add(t); };
 function adimBas() {
   const A = AD[sun.i], s = ST[A.s]; if (cur !== s) return; const a = sun.a = arac(s); sun.live = 0; if (a.has('labels', 'off')) a.click('lab'); etiket(A.lab || [], s); A.gir(a); grafik(A.g ? 's' + s.id + '-' + A.g : null); fit(s);
   if (A.p && sun.p) parca(sun.p); else ucus(A.cam);
@@ -3347,7 +3350,7 @@ function vurgu(q) {
 function vurguCiz() {
   if (!vg) return; const q = vg.userData.q, W = E('stage').clientWidth, H = E('stage').clientHeight, e = E('pet'); vm.opacity = .72 + .28 * Math.sin(performance.now() / 260); let x = 0, y = 1e9;
   for (let i = 0; i < 8; i++) { wp.set((i & 1 ? .5 : -.5) * q.kutu[3], (i & 2 ? .5 : -.5) * q.kutu[4], (i & 4 ? .5 : -.5) * q.kutu[5]).applyAxisAngle(vg.up, q.kutu[6] || 0).add(vg.position).project(cam); x += (wp.x + 1) / 16 * W; y = Math.min(y, (1 - wp.y) / 2 * H); }
-  const w = e.offsetWidth / 2 + 8, h = e.offsetHeight + 10; e.style.transform = 'translate(-50%,-100%) translate(' + Math.max(w, Math.min(W - w, x)).toFixed(1) + 'px,' + Math.max(h, y - 10).toFixed(1) + 'px)';
+  const w = e.offsetWidth / 2 + 8, h = e.offsetHeight + 10; e.style.transform = 'translate(-50%,-100%) translate(' + Math.max(w, Math.min(W * bos.w - w, x)).toFixed(1) + 'px,' + Math.max(h, y - 10).toFixed(1) + 'px)';
 }
 function oynat(dt) {
   const a = sun.a, A = AD[sun.i], w = sun.tw; if (!a) return; a.t += dt;
@@ -3364,7 +3367,9 @@ function panel(A, i) {
   E('plej').className = A.p ? 'parca' : ''; E('plej').innerHTML = A.p ? A.p.map((q, j) => '<span class="' + (j === sun.p - 1 ? 'on' : j < sun.p ? 'gecti' : '') + '">' + q.ad + '</span>').join('') : (A.lej || []).map(q => '<span><i style="background:' + q[1] + '"></i>' + q[0] + '</span>').join(''); E('plej').hidden = !A.lej && !A.p; E('pnot').textContent = A.not || ''; E('pnot').hidden = !A.not; E('plive').innerHTML = ''; E('plive').hidden = !A.live; E('pg').hidden = !A.g; E('pic').scrollTop = 0; sigdir();
   E('pgeri').disabled = !i && !sun.p; E('pileri').textContent = A.p && sun.p < A.p.length ? (sun.p ? 'Sonraki parça ›' : 'Parçalar ›') : son ? 'Sunumu bitir' : AD[i + 1].d ? 'Sonraki deney ›' : 'İleri ›';
   E('pyol').querySelectorAll('button').forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('gecti', j < i); if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); if (j === i) E('pyol').querySelectorAll('div').forEach(g => g.classList.toggle('on', g.contains(b))); });
+  bildir();
 }
+const bildir = () => dispatchEvent(new CustomEvent('adim', { detail: { A: AD[sun.i], i: sun.i, p: sun.p } }));
 const ileri = kap => { const A = AD[sun.i]; if (A.p && sun.p < A.p.length) parca(sun.p + 1); else if (sun.i < AD.length - 1) adim(sun.i + 1); else if (kap) sunumKapat(); }, geri = () => { if (sun.p) parca(sun.p - 1); else if (sun.i) adim(sun.i - 1, true); };
 const tekrar = () => { const k = sun.p; adim(sun.i); if (k && sun.a) parca(k); };
 const tamEkran = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => { }); };
@@ -3373,7 +3378,7 @@ function tus(e) {
   if (f) { e.preventDefault(); f(); }
 }
 function sunumKur(l) {
-  AD = l; let g = null; l.forEach((A, i) => { if (A.d) { g = document.createElement('div'); const t = document.createElement('span'); t.textContent = A.d; g.append(t); E('pyol').append(g); } const b = document.createElement('button'); b.setAttribute('aria-label', A.b); b.title = A.b; b.onclick = () => { b.blur(); adim(i); }; g.append(b); });
+  AD = l; E('pyol').textContent = ''; let g = null; l.forEach((A, i) => { if (A.d) { g = document.createElement('div'); const t = document.createElement('span'); t.textContent = A.d; g.append(t); E('pyol').append(g); } const b = document.createElement('button'); b.setAttribute('aria-label', A.b); b.title = A.b; b.onclick = () => { b.blur(); adim(i); }; g.append(b); });
   const bas = (id, f) => { E(id).onclick = () => { E(id).blur(); f(); }; }; bas('pileri', () => ileri(true)); bas('pgeri', geri); bas('ptekrar', tekrar); bas('ptam', tamEkran); bas('pcik', sunumKapat); bas('sunum', () => sunumAc(0)); bas('sunum2', () => { E('list').hidden = true; sunumAc(0); });
   if (!document.documentElement.requestFullscreen) E('ptam').hidden = true; new ResizeObserver(() => { olcek(); if (sun && cur) fit(cur); }).observe(E('pg')); new ResizeObserver(() => { if (sun) sigdir(); }).observe(E('ppan'));
 }
@@ -3388,12 +3393,12 @@ async function start() {
   if (document.fonts && document.fonts.load) await Promise.race([Promise.all(['600 84px "Space Grotesk"', '40px Inter', '600 26px "JetBrains Mono"'].map(f => document.fonts.load(f, 'ışğİ')).map(p => p.catch(() => 0))), new Promise(r => setTimeout(r, 1500))]);
   await wait(); if (R) { buildRoom(); size(); new ResizeObserver(() => { size(); if (cur) cur.wins.forEach(f => f()); }).observe(E('stage')); } bar(.15); await wait();
   // hızlı cihazda bütün istasyonlar girişte kurulur; yavaşta kalanlar boş zamanda tamamlanır
-  const t0 = performance.now(), ord = [first, ...ST.filter(q => q !== first).sort((a, b) => Math.abs(a.i - first.i) - Math.abs(b.i - first.i))]; let k = 0;
-  if (R) for (; k < 11 && (k < 2 || performance.now() - t0 < 4500); k++) { init(ord[k]); bar(.15 + .8 * (k + 1) / 11); await wait(); }
+  const t0 = performance.now(), ord = [first, ...ST.filter(q => q !== first && !(AD.don && Math.abs(q.i - first.i) > 1)).sort((a, b) => Math.abs(a.i - first.i) - Math.abs(b.i - first.i))]; let k = 0;
+  if (R) for (; k < ord.length && (k < 2 || performance.now() - t0 < 4500); k++) { init(ord[k]); bar(.15 + .8 * (k + 1) / 11); await wait(); }
   swap(first); if (R) { light(first, first, 0); show([first], [first.i], 2); R.compile(scene, cam); } bar(1); await wait(); last = performance.now(); requestAnimationFrame(loop); E('load').classList.add('off'); if (sn >= 0) sunumAc(sn);
-  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)), more = () => { while (k < 11 && ord[k].ready) k++; if (k >= 11 || !R) return; if (move || planOn) { setTimeout(more, 600); return; } idle(() => { init(ord[k]); show([cur], [cur.i], 2); setTimeout(more, 700); }, { timeout: 2500 }); }; setTimeout(more, 1500);
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)), more = () => { while (k < ord.length && ord[k].ready) k++; if (k >= ord.length || !R) return; if (move || planOn) { setTimeout(more, 600); return; } idle(() => { init(ord[k]); show([cur], [cur.i], 2); setTimeout(more, 700); }, { timeout: 2500 }); }; setTimeout(more, 1500);
 }
-return { def: (id, f) => { defs[id] = f; }, sunum: sunumKur, adim: i => sunumAc(i), parca: k => sun && parca(k), get sun() { return sun; }, start, ST, go: (i, now) => go(i, now), plan: () => setPlan(true), dbg: { set adapt(v) { adapt = v; }, get R() { return R; }, scene, cam, world, get cur() { return cur; }, get move() { return move; }, get pr() { return pr; }, init, L } };
+return { def: (id, f) => { defs[id] = f; }, sunum: sunumKur, kaydir, adim: i => sunumAc(i), parca: k => sun && parca(k), get sun() { return sun; }, start, ST, go: (i, now) => go(i, now), plan: () => setPlan(true), dbg: { set adapt(v) { adapt = v; }, get R() { return R; }, scene, cam, world, get cur() { return cur; }, get move() { return move; }, get pr() { return pr; }, init, L } };
 })();
 
 </script>
@@ -9998,6 +10003,8 @@ LAB.sunum((() => {
 })());
 
 </script>
+<script>/* index.html?k=ad  ->  ../2-kisim/ad/anlatim.js: aynı salonun üstünde başka bir anlatım (assets/sahne.js) */
+(() => { const m = /[?&]k=([a-z0-9-]+)(?:&|$)/.exec(location.search); if (m) document.write('<link rel="stylesheet" href="../assets/sahne.css"><script src="../assets/sahne.js"><\/script><script src="../2-kisim/' + m[1] + '/anlatim.js"><\/script>'); })();</script>
 <script>LAB.start();</script>
 </body>
 </html>
