@@ -68,7 +68,8 @@
   }
   function sonuc() {
     var s = son, sin = function (x) { return x < 80 ? 0 : x < 120 ? 1 : 2; }, a = sin(s.m - s.d), b = sin(s.m + s.d);
-    yaz('<p>Sapma oranı ' + v(s.r, 3) + ' ± ' + v(s.e, 3) + '</p><p class="buyuk">' + v(s.m, 0) + ' ± ' + v(s.d, 0) + ' mg/cm³</p><p style="margin-top:6px;color:' + (a === b ? renk(s.m) : C.ink) + '">' + (a === b ? ['Kemik erimesi', 'Azalmış', 'Normal'][a] + ' aralığında' : 'Sınırda, ölçüm tekrarlanır') + '</p><p style="margin-top:10px">Zarftaki değer: <b>' + (s.acik ? gizli + ' mg/cm³' : 'kapalı') + '</b></p>');
+    var g = a === b ? ['erime', 'azalmis', 'saglikli'][a] : '';
+    yaz((g ? '<img src="gorsel/kemik-' + g + '.webp" alt="" style="float:right;width:128px;height:auto;margin-left:16px;border:2px solid ' + renk(s.m) + '">' : '') + '<p>Sapma oranı ' + v(s.r, 3) + ' ± ' + v(s.e, 3) + '</p><p class="buyuk">' + v(s.m, 0) + ' ± ' + v(s.d, 0) + ' mg/cm³</p><p style="margin-top:6px;color:' + (a === b ? renk(s.m) : C.ink) + '">' + (a === b ? ['Kemik erimesi', 'Azalmış', 'Normal'][a] + ' aralığında' : 'Sınırda, ölçüm tekrarlanır') + '</p><p style="margin-top:10px">Zarftaki değer: <b>' + (s.acik ? gizli + ' mg/cm³' : 'kapalı') + '</b></p>' + (g ? '<p class="not" style="margin-top:6px">Görsel, bu miktardaki kemiğin bilgisayar modelidir. Kapta gerçek kemik yok.</p>' : ''));
   }
   $('olc').addEventListener('click', olc);
   $('zarf').addEventListener('click', function () { if (!son || mesgul) return; son.acik = true; $('zarf').disabled = true; $('olc').textContent = 'Yeni gizli örnek'; sonuc(); });
