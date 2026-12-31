@@ -28,7 +28,7 @@
     E.forEach(function (s, j) { s.classList.toggle('aktif', j === n); });
     parca(E[n], sona ? E[n].querySelectorAll('.parcalar li').length - 1 : -1);
     kum.querySelector('span').textContent = (n + 1) + ' / ' + E.length; serit.style.width = 100 * (n + 1) / E.length + '%';
-    history.replaceState(null, '', '#sunum-' + (n + 1)); scrollTo(0, 0); dispatchEvent(new Event('ekran')); sigdir();
+    history.replaceState(null, '', '#sunum-' + (n + 1)); scrollTo(0, 0); sigdir(); dispatchEvent(new Event('ekran')); sigdir();
   }
   function cik() { var s = E[n]; if (n < 0) return; n = -1; B.classList.remove('sunum', 'telefon'); E.forEach(function (x) { x.classList.remove('aktif'); x.style.transform = ''; parca(x, -1); }); if (document.fullscreenElement) document.exitFullscreen(); history.replaceState(null, '', '#' + s.id); dispatchEvent(new Event('ekran')); s.scrollIntoView(); }
   function ileri() { var s = E[n], m = s.querySelectorAll('.parcalar li').length, p = +(s.dataset.p === undefined ? -1 : s.dataset.p); if (p < m - 1) parca(s, p + 1); else if (n < E.length - 1) git(n + 1); }

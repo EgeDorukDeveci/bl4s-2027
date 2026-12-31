@@ -73,5 +73,5 @@
   $('olc').addEventListener('click', olc);
   $('zarf').addEventListener('click', function () { if (!son || mesgul) return; son.acik = true; $('zarf').disabled = true; $('olc').textContent = 'Yeni gizli örnek'; sonuc(); });
   function ciz() { yas(); egri(); }
-  addEventListener('resize', ciz); addEventListener('ekran', ciz); ciz(); if (document.fonts) document.fonts.ready.then(ciz);
+  addEventListener('resize', function () { setTimeout(ciz, 80); }); addEventListener('ekran', ciz); ciz(); if (document.fonts) document.fonts.ready.then(ciz);
 })();
